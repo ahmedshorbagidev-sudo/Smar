@@ -1,0 +1,2428 @@
+<!DOCTYPE html>
+<html class="h-full" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Smart Academic Task Assistant (S.A.)</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Material Symbols Outlined -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  
+  <!-- Chart.js for High-Precision Glassmorphic Analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#001531",
+            "primary-container": "#102a4c",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#7b92ba",
+            "primary-fixed": "#d5e3ff",
+            "primary-fixed-dim": "#b0c7f2",
+            "on-primary-fixed": "#001b3c",
+            "on-primary-fixed-variant": "#30476b",
+
+            "secondary": "#00639d",
+            "secondary-container": "#74bcfe",
+            "on-secondary": "#ffffff",
+            "on-secondary-container": "#004a78",
+            "secondary-fixed": "#cfe5ff",
+            "secondary-fixed-dim": "#98cbff",
+            "on-secondary-fixed": "#001d33",
+            "on-secondary-fixed-variant": "#004a77",
+
+            "tertiary": "#2c0b00",
+            "tertiary-container": "#4d1a00",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-container": "#e1723c",
+            "tertiary-fixed": "#ffdbcc",
+            "tertiary-fixed-dim": "#ffb595",
+            "on-tertiary-fixed": "#351000",
+            "on-tertiary-fixed-variant": "#7c2e00",
+
+            "warm-orange": "#F5824A",
+            "warm-orange-hover": "#e06c33",
+            "academic-navy": "#102A4C",
+            "sky-blue": "#5BA4E5",
+
+            "background": "#f7f9fb",
+            "surface": "#f7f9fb",
+            "surface-dim": "#d8dadc",
+            "surface-bright": "#f7f9fb",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f2f4f6",
+            "surface-container": "#eceef0",
+            "surface-container-high": "#e6e8ea",
+            "surface-container-highest": "#e0e3e5",
+            "on-surface": "#191c1e",
+            "on-surface-variant": "#44474e",
+            "outline": "#74777f",
+            "outline-variant": "#c4c6cf",
+
+            "error": "#ba1a1a",
+            "error-container": "#ffdad6",
+            "on-error": "#ffffff",
+            "on-error-container": "#93000a"
+          },
+          fontFamily: {
+            sans: ["Plus Jakarta Sans", "sans-serif"],
+            inter: ["Inter", "sans-serif"]
+          },
+          boxShadow: {
+            "glass": "0 10px 30px -10px rgba(16, 42, 76, 0.08), 0 1px 3px 0 rgba(16, 42, 76, 0.03)",
+            "glass-elevated": "0 20px 40px -12px rgba(16, 42, 76, 0.12), 0 0 15px 0 rgba(91, 164, 229, 0.15)",
+            "glass-card": "0 12px 32px -8px rgba(16, 42, 76, 0.07)",
+            "warm-glow": "0 8px 24px -4px rgba(245, 130, 74, 0.45)"
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    @layer base {
+      html, body { margin: 0; padding: 0; height: 100%; font-family: 'Plus Jakarta Sans', sans-serif; }
+      body { overscroll-behavior: none; background-color: #f7f9fb; }
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(116, 188, 254, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(91, 164, 229, 0.6); }
+
+    .tnum { font-feature-settings: "tnum" 1, "cv05" 1; font-family: 'Inter', sans-serif; }
+    
+    .glass-surface {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(226, 232, 240, 0.85);
+    }
+    .glass-surface-elevated {
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+    }
+    .glass-nav-active {
+      background-color: #102a4c !important;
+      color: #ffffff !important;
+      box-shadow: 0 8px 20px -6px rgba(16, 42, 76, 0.4);
+      font-weight: 600;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body class="bg-[#f7f9fb] text-[#191c1e] antialiased min-h-screen relative selection:bg-[#cfe5ff] selection:text-[#001d33] overflow-x-hidden">
+
+  <!-- ========================================================================= -->
+  <!-- AMBIENT ICE BLUE & NAVY RADIANCE CANVAS (Luminous Glow Mesh Background) -->
+  <!-- ========================================================================= -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute -top-40 right-10 w-[650px] h-[650px] rounded-full bg-secondary-container/15 blur-[130px]"></div>
+    <div class="absolute top-1/3 -left-36 w-[550px] h-[550px] rounded-full bg-primary-fixed/20 blur-[130px]"></div>
+    <div class="absolute -bottom-36 left-1/3 w-[550px] h-[550px] rounded-full bg-[#ffdbcc]/25 blur-[120px]"></div>
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] opacity-20"></div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- SCREEN 1: UNIFIED SINGLE CENTERED FROSTED-GLASS AUTHENTICATION CARD      -->
+  <!-- ========================================================================= -->
+  <section id="view-login" class="hidden min-h-screen flex items-center justify-center p-4 sm:p-6 lg:p-8 relative z-50">
+    <div class="w-full max-w-[540px] relative z-10 py-6">
+      <div class="w-full glass-surface-elevated rounded-3xl shadow-glass-elevated p-8 sm:p-10 transition-all duration-300 relative border border-white/90">
+        
+        <!-- Official "SA" Logo Branding at Top -->
+        <div class="flex flex-col items-center text-center">
+          <div class="relative mb-3 group">
+            <div class="absolute -inset-2 bg-gradient-to-r from-blue-100 to-orange-100 rounded-2xl blur-lg opacity-70 group-hover:opacity-100 transition"></div>
+            <img id="login-logo-img" alt="Smart Academic Task Assistant Official Logo" 
+                 class="relative h-20 sm:h-24 w-auto object-contain drop-shadow-sm transition-transform duration-300 hover:scale-[1.03]" 
+                 src="/static/assets/logo-full.png"
+                 onerror="this.src='/static/assets/logo.png'">
+          </div>
+
+          <!-- Academic Badge -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary/5 border border-primary/10 text-xs font-semibold font-inter text-primary mb-3 tracking-wide uppercase">
+            <span class="w-2 h-2 rounded-full bg-warm-orange animate-pulse"></span>
+            <span>Organize • Track • Achieve</span>
+          </div>
+
+          <!-- App Title -->
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-primary uppercase leading-tight font-sans">
+            SMART ACADEMIC<br class="hidden xs:inline">
+            <span class="text-secondary">TASK ASSISTANT</span>
+          </h1>
+
+          <p class="mt-2 text-sm text-on-surface-variant max-w-sm font-medium leading-relaxed" id="auth-subtitle">
+            Welcome back! Access your courses, tasks, and calculated GPA.
+          </p>
+
+          <!-- Mode Pill Toggle: Sign In / Register -->
+          <div class="mt-6 w-full max-w-xs p-1 rounded-full bg-slate-200/80 backdrop-blur-md flex items-center justify-between shadow-inner">
+            <button class="flex-1 py-2 text-xs sm:text-sm font-semibold rounded-full bg-primary text-white shadow-sm transition-all duration-200 cursor-pointer" 
+                    id="btn-auth-signin" onclick="switchAuthMode('signin')" type="button">
+              Sign In
+            </button>
+            <button class="flex-1 py-2 text-xs sm:text-sm font-semibold rounded-full text-on-surface-variant hover:text-on-surface transition-all duration-200 cursor-pointer" 
+                    id="btn-auth-register" onclick="switchAuthMode('register')" type="button">
+              Register
+            </button>
+          </div>
+        </div>
+
+        <!-- Auth Form -->
+        <form class="mt-7 flex flex-col gap-4" id="form-auth" onsubmit="handleAuthSubmit(event)">
+          
+          <!-- Full Name (Only for Register) -->
+          <div class="flex-col gap-1.5 hidden transition-all duration-200" id="auth-field-name">
+            <label class="text-xs font-semibold text-slate-700 font-inter flex items-center justify-between px-1">
+              <span>Full Name</span>
+              <span class="text-[11px] font-normal text-slate-400">Student ID matched</span>
+            </label>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3.5 text-slate-400 text-[20px] pointer-events-none">badge</span>
+              <input class="w-full h-11 pl-10 pr-4 rounded-xl bg-surface-container-low/80 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-secondary/40 focus:bg-white transition" 
+                     id="auth-input-name" placeholder="e.g. Nour El-Din" type="text">
+            </div>
+          </div>
+
+          <!-- Academic Email / Username -->
+          <div class="flex flex-col gap-1.5">
+            <label class="text-xs font-semibold text-slate-700 font-inter flex items-center justify-between px-1">
+              <span id="auth-label-user">University Email or Student ID</span>
+              <span class="text-[11px] font-normal text-slate-400">e.g. #849-POLY</span>
+            </label>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3.5 text-slate-400 text-[20px] pointer-events-none">mail</span>
+              <input class="w-full h-11 pl-10 pr-4 rounded-xl bg-surface-container-low/80 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-secondary/40 focus:bg-white transition" 
+                     id="auth-input-user" placeholder="nour.eldin@polytechnic.edu" required type="text" value="nour.eldin@polytechnic.edu">
+            </div>
+          </div>
+
+          <!-- Major / Faculty (Only for Register) -->
+          <div class="flex-col gap-1.5 hidden transition-all duration-200" id="auth-field-major">
+            <label class="text-xs font-semibold text-slate-700 font-inter px-1">Academic Department / Major</label>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3.5 text-slate-400 text-[20px] pointer-events-none">school</span>
+              <input class="w-full h-11 pl-10 pr-4 rounded-xl bg-surface-container-low/80 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-secondary/40 focus:bg-white transition" 
+                     id="auth-input-major" placeholder="Polytechnic Computer Science" type="text" value="Polytechnic Computer Science">
+            </div>
+          </div>
+
+          <!-- Quick Toggle: "Load Saved Profile (data.json)" -->
+          <div class="flex items-center justify-between p-3 rounded-2xl bg-surface-container-low/90 border border-slate-200/80 mt-1">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-secondary text-[20px]">database</span>
+              <div class="flex flex-col">
+                <span class="text-xs font-semibold text-primary">Load Saved Profile (data.json)</span>
+                <span class="text-[11px] text-on-surface-variant">Syncs directly with local JSON persistence engine</span>
+              </div>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input id="auth-toggle-sync" type="checkbox" checked class="sr-only peer">
+              <div class="w-10 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-secondary"></div>
+            </label>
+          </div>
+
+          <!-- Warm Orange Primary CTA Button -->
+          <button class="mt-2 w-full h-12 rounded-full bg-warm-orange hover:bg-warm-orange-hover text-white font-semibold text-sm tracking-wide shadow-warm-glow hover:shadow-[0_10px_28px_-4px_rgba(245,130,74,0.6)] active:scale-[0.98] transition-all flex items-center justify-center gap-2" 
+                  id="auth-submit-btn" type="submit">
+            <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+            <span id="auth-submit-text">Enter Workspace Dashboard</span>
+          </button>
+
+          <!-- Demo Quick Action Helper -->
+          <div class="flex items-center justify-between pt-2 text-xs text-on-surface-variant font-medium">
+            <button type="button" onclick="loadDemoAndEnter()" class="text-secondary hover:underline flex items-center gap-1">
+              <span class="material-symbols-outlined text-[16px]">play_circle</span>
+              <span>Explore Demo Student Profile</span>
+            </button>
+            <span class="text-slate-400">Polytechnic Edition v2.4</span>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- MAIN WORKSPACE CONTAINER (Navigation Rail + Top Header + Active Views)    -->
+  <!-- ========================================================================= -->
+  <div id="workspace-container" class="relative z-10 flex min-h-screen">
+
+    <!-- ======================================================================= -->
+    <!-- FLOATING FROSTED-GLASS LEFT SIDEBAR NAVIGATION RAIL                    -->
+    <!-- ======================================================================= -->
+    <aside class="fixed top-4 left-4 bottom-4 w-72 z-40 glass-surface rounded-[24px] shadow-glass flex flex-col justify-between p-6">
+      
+      <!-- Top Branding Section -->
+      <div class="flex flex-col gap-6">
+        
+        <!-- Official Logo Header -->
+        <div class="flex items-center gap-3 px-1 cursor-pointer" onclick="navigateTo('dashboard')">
+          <img alt="SA Smart Academic Logo" 
+               class="h-10 w-auto object-contain rounded-md" 
+               src="/static/assets/logo-emblem.png"
+               onerror="this.src='/static/assets/logo.png'">
+          <div class="flex flex-col">
+            <div class="flex items-center gap-1.5">
+              <span class="text-xl font-bold text-primary tracking-tight font-sans">S.A.</span>
+              <span class="px-2 py-0.5 rounded-full bg-secondary-fixed/50 text-[11px] font-semibold text-on-secondary-fixed">v2.4</span>
+            </div>
+            <span class="text-xs text-on-surface-variant font-medium">Academic Assistant</span>
+          </div>
+        </div>
+
+        <div class="h-[1px] w-full bg-surface-container-high/80"></div>
+
+        <!-- Navigation Links -->
+        <nav class="flex flex-col gap-1.5" id="sidebar-nav">
+          
+          <!-- Dashboard -->
+          <a class="nav-item flex items-center gap-3 px-4 py-2.5 rounded-full transition-all duration-200 glass-nav-active cursor-pointer" 
+             data-view="dashboard" onclick="navigateTo('dashboard')">
+            <span class="material-symbols-outlined text-[20px]">space_dashboard</span>
+            <span class="text-sm font-medium">Dashboard</span>
+          </a>
+
+          <!-- Courses (M01) -->
+          <a class="nav-item flex items-center gap-3 px-4 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-200 cursor-pointer" 
+             data-view="courses" onclick="navigateTo('courses')">
+            <span class="material-symbols-outlined text-[20px]">auto_stories</span>
+            <span class="text-sm font-medium">Courses</span>
+            <span class="ml-auto text-xs px-2 py-0.5 rounded-full bg-surface-container font-semibold text-on-surface-variant/80">M01</span>
+          </a>
+
+          <!-- Tasks & Deadlines (M02) -->
+          <a class="nav-item flex items-center gap-3 px-4 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-200 cursor-pointer" 
+             data-view="tasks" onclick="navigateTo('tasks')">
+            <span class="material-symbols-outlined text-[20px]">checklist</span>
+            <span class="text-sm font-medium">Tasks & Deadlines</span>
+            <span class="ml-auto text-xs px-2 py-0.5 rounded-full bg-surface-container font-semibold text-on-surface-variant/80">M02</span>
+          </a>
+
+          <!-- GPA Calculator (M03) -->
+          <a class="nav-item flex items-center gap-3 px-4 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-200 cursor-pointer" 
+             data-view="gpa" onclick="navigateTo('gpa')">
+            <span class="material-symbols-outlined text-[20px]">calculate</span>
+            <span class="text-sm font-medium">GPA Calculator</span>
+            <span class="ml-auto text-xs px-2 py-0.5 rounded-full bg-surface-container font-semibold text-on-surface-variant/80">M03</span>
+          </a>
+
+          <!-- Analytics & Storage Settings -->
+          <a class="nav-item flex items-center gap-3 px-4 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-200 cursor-pointer" 
+             data-view="analytics" onclick="navigateTo('analytics')">
+            <span class="material-symbols-outlined text-[20px]">insights</span>
+            <span class="text-sm font-medium">Data & Storage</span>
+          </a>
+
+        </nav>
+      </div>
+
+      <!-- Bottom Status & Student Session -->
+      <div class="flex flex-col gap-3">
+        
+        <!-- Live Cloud Sync Safe Widget -->
+        <div class="bg-surface-container-low/90 backdrop-blur-md rounded-2xl p-3 flex items-center justify-between shadow-sm border border-slate-200/60">
+          <div class="flex items-center gap-2">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-secondary"></span>
+            </span>
+            <span class="text-xs text-on-surface-variant font-medium">JSON Sync Safe</span>
+          </div>
+          <span class="tnum text-xs text-secondary font-bold" id="sidebar-sync-badge">100%</span>
+        </div>
+
+        <!-- Session ID & Controls -->
+        <div class="px-1 flex items-center justify-between text-on-surface-variant text-xs">
+          <span class="font-inter" id="sidebar-student-id">ID: #849-POLY</span>
+          <button onclick="openSettingsModal()" class="hover:text-primary transition-colors flex items-center gap-1">
+            <span class="material-symbols-outlined text-[16px]">tune</span> Settings
+          </button>
+        </div>
+
+        <button onclick="signOutToLogin()" class="w-full py-1.5 px-3 rounded-full text-xs text-slate-500 hover:text-error hover:bg-error-container/20 transition flex items-center justify-center gap-1.5 font-medium">
+          <span class="material-symbols-outlined text-[15px]">logout</span> Switch Profile / Sign Out
+        </button>
+
+      </div>
+    </aside>
+
+    <!-- ======================================================================= -->
+    <!-- MAIN WORKSPACE CONTENT AREA                                            -->
+    <!-- ======================================================================= -->
+    <div class="pl-[304px] pr-4 flex-1 flex flex-col min-h-screen">
+      
+      <!-- TOP FLOATING GLASS HEADER BAR -->
+      <header class="fixed top-4 left-[304px] right-4 h-16 z-30 glass-surface rounded-[20px] shadow-glass px-6 flex items-center justify-between border border-white/80">
+        
+        <!-- Search Input with Live Filtering -->
+        <div class="flex items-center gap-4 flex-1 max-w-lg">
+          <div class="relative w-full flex items-center">
+            <span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">search</span>
+            <input class="w-full h-10 pl-10 pr-4 bg-surface-container-low/70 focus:bg-white rounded-full text-sm text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-secondary/30 transition-all border border-slate-200/60" 
+                   id="global-search-input" oninput="handleGlobalSearch(this.value)" placeholder="Search courses, assignments, exams, grades..." type="text">
+          </div>
+        </div>
+
+        <!-- Right Header Actions -->
+        <div class="flex items-center gap-4">
+          
+          <!-- + Quick Task Button (Warm Orange Pill CTA) -->
+          <button class="flex items-center gap-1.5 px-5 py-2 rounded-full bg-warm-orange hover:bg-warm-orange-hover text-white text-xs sm:text-sm font-semibold shadow-warm-glow transition-all active:scale-95" 
+                  onclick="openQuickTaskModal()" type="button">
+            <span class="material-symbols-outlined text-[18px]">add</span>
+            <span>Quick Task</span>
+          </button>
+
+          <!-- Notifications Pill Button -->
+          <button class="relative w-10 h-10 rounded-full bg-surface-container-low hover:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" 
+                  onclick="toggleNotificationsDropdown()" type="button">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-warm-orange ring-2 ring-white" id="notif-badge"></span>
+          </button>
+
+          <div class="h-6 w-[1px] bg-surface-container-high"></div>
+
+          <!-- Dynamic Student Profile Avatar & Name (from data.json) -->
+          <div class="flex items-center gap-3 pl-1 cursor-pointer" onclick="openProfileEditModal()">
+            <div class="relative">
+              <img alt="Student Profile" 
+                   class="w-9 h-9 rounded-full object-cover ring-2 ring-white shadow-sm" 
+                   id="header-user-avatar" 
+                   src="/static/assets/avatar.png"
+                   onerror="this.src='/static/assets/logo-emblem.png'">
+              <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-secondary ring-2 ring-white"></span>
+            </div>
+            <div class="flex flex-col text-left">
+              <span class="text-sm font-bold text-primary leading-tight" id="header-user-name">Nour El-Din</span>
+              <span class="text-xs text-on-surface-variant font-medium" id="header-user-major">Polytechnic CS</span>
+            </div>
+          </div>
+
+        </div>
+      </header>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 1: ACADEMIC DASHBOARD & ANALYTICS                               -->
+      <!-- ===================================================================== -->
+      <main id="view-dashboard" class="view-content w-full pt-24 pb-12 min-h-screen">
+        <div class="flex flex-col w-full space-y-6 max-w-[1440px] mx-auto">
+          
+          <!-- Top Greeting & Live Pulse Summary -->
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div class="flex flex-col">
+              <div class="flex items-center gap-2 text-on-surface-variant text-xs font-semibold tracking-wider uppercase">
+                <span class="inline-block w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+                <span id="dash-semester-subtitle">Active Academic Term</span>
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-primary tracking-tight mt-1">
+                Academic Overview & Analytics
+              </h1>
+            </div>
+
+            <div class="flex items-center gap-3 self-start md:self-auto">
+              <div class="glass-surface px-4 py-1.5 rounded-full shadow-sm flex items-center gap-2 text-on-surface-variant text-xs">
+                <span class="material-symbols-outlined text-secondary text-[18px]">verified</span>
+                <span class="tnum font-bold text-primary" id="dash-active-credits-pill">18 Cr. Active</span>
+                <span class="text-slate-300">•</span>
+                <span>Standing: <span class="font-bold text-secondary" id="dash-standing-pill">Dean's Honor List</span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ROW 1: 4 KPI Frosted Glass Cards (22px radius, responsive grid) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+            
+            <!-- KPI 1: Deep Navy Frosted Gradient Glass -->
+            <div class="relative overflow-hidden rounded-[22px] bg-gradient-to-br from-primary-container via-primary-container/95 to-primary p-6 text-on-primary shadow-xl hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between min-h-[168px] border border-white/10">
+              <div class="absolute -right-10 -top-10 w-36 h-36 bg-secondary-container/20 rounded-full blur-2xl group-hover:scale-125 transition-transform duration-500"></div>
+              <div class="flex items-start justify-between relative z-10">
+                <div class="flex flex-col">
+                  <span class="text-xs uppercase tracking-wider text-on-primary-container font-semibold">Cumulative GPA</span>
+                  <div class="flex items-baseline gap-1.5 mt-1">
+                    <span class="text-4xl font-extrabold tracking-tight text-white tnum" id="kpi-gpa">3.78</span>
+                    <span class="text-xs text-on-primary-container font-medium">/ 4.00 Max</span>
+                  </div>
+                </div>
+                <div class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center text-secondary-fixed">
+                  <span class="material-symbols-outlined text-[22px]">school</span>
+                </div>
+              </div>
+              <div class="relative z-10 flex items-center mt-4">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-fixed/20 text-secondary-fixed text-xs font-semibold">
+                  <span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+                  <span id="kpi-gpa-delta">+0.12 this term</span>
+                </span>
+                <span class="text-xs text-on-primary-container ml-auto font-medium" id="kpi-gpa-rank">Top 6% Class</span>
+              </div>
+            </div>
+
+            <!-- KPI 2: Cool Sky Blue Frosted Gradient Glass -->
+            <div class="relative overflow-hidden rounded-[22px] bg-gradient-to-br from-secondary-fixed via-secondary-fixed/80 to-surface-container-low p-6 text-on-secondary-fixed shadow-md hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between min-h-[168px] border border-white/60">
+              <div class="absolute -bottom-10 -right-10 w-32 h-32 bg-secondary/15 rounded-full blur-2xl group-hover:scale-125 transition-transform duration-500"></div>
+              <div class="flex items-start justify-between relative z-10">
+                <div class="flex flex-col">
+                  <span class="text-xs uppercase tracking-wider text-on-secondary-fixed-variant font-semibold">Enrolled Courses</span>
+                  <div class="flex items-baseline gap-1.5 mt-1">
+                    <span class="text-4xl font-extrabold tracking-tight text-primary tnum" id="kpi-courses-count">6</span>
+                    <span class="text-sm text-on-secondary-fixed-variant font-semibold">Courses</span>
+                  </div>
+                </div>
+                <div class="w-10 h-10 rounded-full bg-primary-container/10 backdrop-blur-sm flex items-center justify-center text-secondary">
+                  <span class="material-symbols-outlined text-[22px]">auto_stories</span>
+                </div>
+              </div>
+              <div class="relative z-10 flex items-center justify-between mt-4">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary text-xs font-semibold shadow-sm">
+                  <span class="material-symbols-outlined text-[14px]">timer</span>
+                  <span id="kpi-credit-hours">18 Credit Hours</span>
+                </span>
+                <span class="text-xs text-on-secondary-fixed-variant font-medium">Standard Full-Load</span>
+              </div>
+            </div>
+
+            <!-- KPI 3: Cool White Frosted Glass Card (Upcoming Deadlines) -->
+            <div class="relative overflow-hidden rounded-[22px] glass-surface p-6 text-on-surface shadow-md hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between min-h-[168px]">
+              <div class="absolute -top-12 -right-8 w-28 h-28 bg-warm-orange/15 rounded-full blur-xl group-hover:scale-125 transition-transform duration-500"></div>
+              <div class="flex items-start justify-between relative z-10">
+                <div class="flex flex-col">
+                  <span class="text-xs uppercase tracking-wider text-on-surface-variant font-semibold">Upcoming Deadlines</span>
+                  <div class="flex items-baseline gap-1.5 mt-1">
+                    <span class="text-4xl font-extrabold tracking-tight text-primary tnum" id="kpi-pending-tasks">4</span>
+                    <span class="text-sm text-on-surface-variant font-semibold">Pending Tasks</span>
+                  </div>
+                </div>
+                <div class="w-10 h-10 rounded-full bg-tertiary-fixed/60 flex items-center justify-center text-warm-orange">
+                  <span class="material-symbols-outlined text-[22px]">notifications_active</span>
+                </div>
+              </div>
+              <div class="relative z-10 flex items-center justify-between mt-4">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-tertiary-fixed/80 text-on-tertiary-container text-xs font-bold">
+                  <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-warm-orange opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-warm-orange"></span>
+                  </span>
+                  <span id="kpi-due-soon-badge">2 Due Soon (&lt;48h)</span>
+                </span>
+                <span class="text-xs text-on-surface-variant font-medium">Auto-Sorted</span>
+              </div>
+            </div>
+
+            <!-- KPI 4: Cool White Frosted Glass Card (Task Completion Rate) -->
+            <div class="relative overflow-hidden rounded-[22px] glass-surface p-6 text-on-surface shadow-md hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between min-h-[168px]">
+              <div class="flex items-start justify-between relative z-10">
+                <div class="flex flex-col">
+                  <span class="text-xs uppercase tracking-wider text-on-surface-variant font-semibold">Task Completion Rate</span>
+                  <div class="flex items-baseline gap-1.5 mt-1">
+                    <span class="text-4xl font-extrabold tracking-tight text-primary tnum" id="kpi-completion-rate">84.5%</span>
+                  </div>
+                </div>
+                <div class="w-20 h-10 pt-1">
+                  <!-- SVG Sparkline Visual -->
+                  <svg class="w-full h-full overflow-visible" fill="none" viewBox="0 0 80 32">
+                    <path d="M2 26 C 18 24, 25 18, 38 20 C 50 22, 60 8, 78 4" stroke="#00639d" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+                    <circle cx="78" cy="4" fill="#00639d" r="3.5"></circle>
+                  </svg>
+                </div>
+              </div>
+              <div class="relative z-10 flex items-center justify-between mt-4">
+                <span class="text-xs text-secondary font-bold" id="kpi-tasks-done-label">16 of 19 Tasks Done</span>
+                <div class="w-24 bg-surface-container-high rounded-full h-2 overflow-hidden">
+                  <div class="bg-secondary h-full rounded-full transition-all duration-700" id="kpi-progress-bar" style="width: 84.5%"></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ROW 2: Two Glassmorphic Analytics Panels (60% Performance Trend, 40% Donut Breakdown) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            
+            <!-- LEFT PANEL: Area Line Chart -->
+            <div class="lg:col-span-7 xl:col-span-7 rounded-[24px] glass-surface p-6 shadow-glass flex flex-col justify-between">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                <div class="flex flex-col">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-secondary text-[22px]">trending_up</span>
+                    <h2 class="text-lg font-bold text-primary">GPA & Performance Trend</h2>
+                  </div>
+                  <span class="text-xs text-on-surface-variant">Cumulative evolution across 4 terms</span>
+                </div>
+                <!-- Filter Pill Group -->
+                <div class="inline-flex p-1 bg-surface-container-low rounded-full self-start sm:self-auto">
+                  <button class="px-3 py-1 rounded-full text-xs font-semibold text-on-surface-variant hover:text-on-surface transition" onclick="switchGpaTrendTab(0, this)">Sem 1</button>
+                  <button class="px-3 py-1 rounded-full text-xs font-semibold text-on-surface-variant hover:text-on-surface transition" onclick="switchGpaTrendTab(1, this)">Sem 2</button>
+                  <button class="px-3 py-1 rounded-full text-xs font-semibold bg-primary-container text-white shadow-sm transition" onclick="switchGpaTrendTab(2, this)">Fall 2024</button>
+                </div>
+              </div>
+
+              <!-- Canvas for Chart.js Area Chart -->
+              <div class="w-full relative h-[240px] pt-2">
+                <canvas id="gpaTrendChart"></canvas>
+              </div>
+
+              <div class="flex items-center justify-between pt-3 mt-3 border-t border-surface-container-high/60">
+                <div class="flex items-center gap-1.5 text-on-surface-variant text-xs">
+                  <span class="material-symbols-outlined text-[16px] text-secondary">insights</span>
+                  <span>Projected term completion GPA: <strong class="text-primary tnum font-bold" id="dash-projected-gpa">3.82</strong></span>
+                </div>
+                <button onclick="navigateTo('gpa')" class="text-xs text-secondary hover:underline font-bold flex items-center gap-0.5">
+                  Detailed GPA Calculator <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- RIGHT PANEL: Task Status Breakdown Donut -->
+            <div class="lg:col-span-5 xl:col-span-5 rounded-[24px] glass-surface p-6 shadow-glass flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-secondary text-[22px]">donut_large</span>
+                  <h2 class="text-lg font-bold text-primary">Task Breakdown</h2>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-surface-container text-xs font-semibold text-on-surface-variant">Active Term</span>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-center justify-center gap-6 py-2">
+                <div class="relative w-44 h-44 flex items-center justify-center shrink-0">
+                  <canvas id="taskBreakdownChart"></canvas>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+                    <span class="text-3xl font-extrabold text-primary leading-tight tnum" id="donut-total-count">19</span>
+                    <span class="text-xs text-on-surface-variant font-medium">Total Tasks</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-2 w-full">
+                  <div class="flex items-center justify-between p-2.5 rounded-xl bg-surface-container-low/70">
+                    <div class="flex items-center gap-2">
+                      <span class="w-3 h-3 rounded-full bg-secondary shrink-0"></span>
+                      <span class="text-xs font-semibold text-on-surface">Completed</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 tnum font-bold text-xs">
+                      <span class="text-primary" id="donut-comp-val">16</span>
+                      <span class="text-on-surface-variant text-[11px]" id="donut-comp-pct">(84.5%)</span>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between p-2.5 rounded-xl bg-surface-container-low/70">
+                    <div class="flex items-center gap-2">
+                      <span class="w-3 h-3 rounded-full bg-primary-container shrink-0"></span>
+                      <span class="text-xs font-semibold text-on-surface">In Progress</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 tnum font-bold text-xs">
+                      <span class="text-primary" id="donut-prog-val">2</span>
+                      <span class="text-on-surface-variant text-[11px]" id="donut-prog-pct">(10.5%)</span>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between p-2.5 rounded-xl bg-surface-container-low/70">
+                    <div class="flex items-center gap-2">
+                      <span class="w-3 h-3 rounded-full bg-warm-orange shrink-0"></span>
+                      <span class="text-xs font-semibold text-on-surface">Urgent / Due</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 tnum font-bold text-xs">
+                      <span class="text-warm-orange font-bold" id="donut-urg-val">1</span>
+                      <span class="text-on-surface-variant text-[11px]" id="donut-urg-pct">(5.0%)</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-surface-container-low/60 rounded-2xl p-3 flex items-center justify-between mt-2">
+                <span class="text-xs text-on-surface-variant">Syllabus pacing: <strong class="text-secondary font-semibold">+3 days ahead</strong></span>
+                <span class="material-symbols-outlined text-[18px] text-secondary">check_circle</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ROW 3: Active Course Roster & Top Nearest Deadlines -->
+          <div class="w-full rounded-[24px] glass-surface p-6 shadow-glass flex flex-col gap-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-secondary text-[22px]">list_alt</span>
+                <h3 class="text-lg font-bold text-primary">Registered Courses & Standing</h3>
+              </div>
+              <button onclick="navigateTo('courses')" class="text-xs text-secondary hover:underline font-bold flex items-center gap-1 self-start sm:self-auto">
+                Manage Courses <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+              </button>
+            </div>
+
+            <!-- Mini Course Roster Table -->
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead>
+                  <tr class="bg-surface-container-low/80 text-on-surface-variant text-xs uppercase tracking-wider font-semibold">
+                    <th class="py-3 px-4">Code</th>
+                    <th class="py-3 px-4">Course Name</th>
+                    <th class="py-3 px-4">Credits</th>
+                    <th class="py-3 px-4">Grade</th>
+                    <th class="py-3 px-4">Syllabus Progress</th>
+                    <th class="py-3 px-4 text-right">Active Tasks</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-surface-container-high/60" id="dash-courses-table-body">
+                  <!-- Dynamic rows rendered via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </main>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 2: COURSE MANAGEMENT                                             -->
+      <!-- ===================================================================== -->
+      <main id="view-courses" class="view-content hidden w-full pt-24 pb-12 min-h-screen">
+        <div class="flex flex-col w-full gap-6 max-w-[1440px] mx-auto">
+          
+          <!-- Course Creation Frosted Card -->
+          <section class="relative w-full rounded-[24px] glass-surface p-6 shadow-glass overflow-hidden border border-white/80">
+            <div class="absolute -right-16 -top-16 w-56 h-56 rounded-full bg-secondary-fixed/30 blur-3xl pointer-events-none"></div>
+            
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4 relative z-10">
+              <div class="flex flex-col">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary-fixed text-primary font-bold text-xs">01</span>
+                  <h2 class="text-xl font-bold text-primary tracking-tight">Add New Registered Course</h2>
+                </div>
+                <p class="text-xs text-on-surface-variant">Enter course details to calculate weighted credit hours & link academic tasks.</p>
+              </div>
+              <div class="flex items-center gap-1.5 text-on-surface-variant text-xs bg-surface-container-low/80 px-3.5 py-1 rounded-full w-fit">
+                <span class="material-symbols-outlined text-[16px] text-secondary">tune</span>
+                <span id="courses-semester-chip">Spring 2025 Term</span>
+              </div>
+            </div>
+
+            <!-- Inline Add Course Form -->
+            <form class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end relative z-10" id="form-add-course" onsubmit="handleCreateCourse(event)">
+              <div class="lg:col-span-4 flex flex-col gap-1">
+                <label class="text-xs font-semibold text-on-surface-variant" for="course-input-title">Course Title</label>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[18px]">menu_book</span>
+                  <input class="w-full h-11 pl-10 pr-3 rounded-[14px] bg-white text-on-surface placeholder:text-on-surface-variant/60 text-xs focus:outline-none focus:ring-2 focus:ring-secondary/40 shadow-sm transition-all border border-slate-200" 
+                         id="course-input-title" placeholder="e.g., Data Structures & Algorithms" required type="text">
+                </div>
+              </div>
+
+              <div class="lg:col-span-2 flex flex-col gap-1">
+                <label class="text-xs font-semibold text-on-surface-variant" for="course-input-code">Course Code</label>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[18px]">tag</span>
+                  <input class="w-full h-11 pl-10 pr-3 rounded-[14px] bg-white text-on-surface placeholder:text-on-surface-variant/60 text-xs font-bold uppercase focus:outline-none focus:ring-2 focus:ring-secondary/40 shadow-sm transition-all border border-slate-200" 
+                         id="course-input-code" placeholder="CS204" required type="text">
+                </div>
+              </div>
+
+              <div class="lg:col-span-2 flex flex-col gap-1">
+                <label class="text-xs font-semibold text-on-surface-variant" for="course-input-credits">Credits</label>
+                <div class="relative flex items-center">
+                  <select class="w-full h-11 px-3 appearance-none rounded-[14px] bg-white text-on-surface text-xs focus:outline-none focus:ring-2 focus:ring-secondary/40 shadow-sm transition-all cursor-pointer border border-slate-200" 
+                          id="course-input-credits">
+                    <option value="1">1 Credit</option>
+                    <option value="2">2 Credits</option>
+                    <option selected value="3">3 Credits</option>
+                    <option value="4">4 Credits</option>
+                    <option value="5">5 Credits</option>
+                  </select>
+                  <span class="material-symbols-outlined absolute right-3 pointer-events-none text-on-surface-variant text-[18px]">expand_more</span>
+                </div>
+              </div>
+
+              <div class="lg:col-span-2 flex flex-col gap-1">
+                <label class="text-xs font-semibold text-on-surface-variant" for="course-input-grade">Target Grade</label>
+                <div class="relative flex items-center">
+                  <select class="w-full h-11 px-3 appearance-none rounded-[14px] bg-white text-on-surface text-xs focus:outline-none focus:ring-2 focus:ring-secondary/40 shadow-sm transition-all cursor-pointer border border-slate-200" 
+                          id="course-input-grade">
+                    <option value="A+">A+ (4.00)</option>
+                    <option selected value="A">A (4.00)</option>
+                    <option value="A-">A- (3.70)</option>
+                    <option value="B+">B+ (3.30)</option>
+                    <option value="B">B (3.00)</option>
+                    <option value="B-">B- (2.70)</option>
+                    <option value="C+">C+ (2.30)</option>
+                    <option value="C">C (2.00)</option>
+                    <option value="D">D (1.00)</option>
+                    <option value="F">F (0.00)</option>
+                  </select>
+                  <span class="material-symbols-outlined absolute right-3 pointer-events-none text-on-surface-variant text-[18px]">grade</span>
+                </div>
+              </div>
+
+              <div class="lg:col-span-2 flex flex-col justify-end">
+                <button class="w-full h-11 rounded-full bg-warm-orange hover:bg-warm-orange-hover text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-warm-glow transition-all active:scale-[0.98]" 
+                        type="submit">
+                  <span class="material-symbols-outlined text-[18px]">add</span>
+                  <span>Add Course</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Summary Stats Pill Bar & Quick Filter Strip -->
+          <section class="w-full flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="flex items-center gap-2 px-4 py-1.5 rounded-full glass-surface shadow-sm text-xs">
+                <span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+                <span class="text-on-surface-variant">Total Registered:</span>
+                <span class="tnum text-primary font-bold" id="courses-stat-total">6 Courses</span>
+              </div>
+              <div class="flex items-center gap-2 px-4 py-1.5 rounded-full glass-surface shadow-sm text-xs">
+                <span class="material-symbols-outlined text-secondary text-[16px]">hourglass_top</span>
+                <span class="text-on-surface-variant">Total Credit Hours:</span>
+                <span class="tnum text-primary font-bold" id="courses-stat-credits">18 Cr</span>
+              </div>
+              <div class="flex items-center gap-2 px-4 py-1.5 rounded-full glass-surface shadow-sm text-xs">
+                <span class="material-symbols-outlined text-warm-orange text-[16px]">stars</span>
+                <span class="text-on-surface-variant">Average Target:</span>
+                <span class="tnum text-warm-orange font-bold" id="courses-stat-avg-target">3.82</span>
+              </div>
+            </div>
+
+            <!-- Search & Code Filter -->
+            <div class="flex items-center gap-2 self-stretch sm:self-auto justify-end">
+              <input type="text" id="course-filter-search" oninput="filterCoursesGrid(this.value)" placeholder="Filter by code or name..." 
+                     class="h-9 px-3 rounded-full glass-surface text-xs text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-1 focus:ring-secondary">
+            </div>
+          </section>
+
+          <!-- Responsive 3-Column Grid of Frosted Course Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 w-full" id="courses-grid-container">
+            <!-- Dynamic Course Cards Loaded via JS -->
+          </div>
+
+        </div>
+      </main>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 3: TASKS & DEADLINES (Smart Auto-Sort Engine)                   -->
+      <!-- ===================================================================== -->
+      <main id="view-tasks" class="view-content hidden w-full pt-24 pb-12 min-h-screen">
+        <div class="flex flex-col gap-6 w-full max-w-[1440px] mx-auto">
+          
+          <!-- Header Control Glass Bar & Smart Quick-Add Form -->
+          <div class="relative glass-surface rounded-[24px] p-6 shadow-glass flex flex-col gap-6 overflow-hidden border border-white/80">
+            <div class="absolute -top-16 -right-12 w-64 h-64 bg-secondary-container/20 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="flex flex-wrap items-center justify-between gap-4 relative z-10">
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-full bg-secondary-fixed/60 flex items-center justify-center text-secondary shadow-inner">
+                  <span class="material-symbols-outlined text-[26px]">task_alt</span>
+                </div>
+                <div class="flex flex-col">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h2 class="text-xl font-bold text-primary tracking-tight">Smart Academic Task Manager</h2>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed/60 text-on-secondary-fixed text-xs font-semibold shadow-sm">
+                      <span class="material-symbols-outlined text-[16px] text-secondary">swap_vert</span>
+                      Auto-Sorted: Nearest Deadline First
+                    </span>
+                  </div>
+                  <span class="text-xs text-on-surface-variant">Intelligent scheduling engine dynamically prioritizing active curriculum milestones</span>
+                </div>
+              </div>
+
+              <!-- Academic Semester Badge -->
+              <div class="flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant text-xs">
+                <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                <span id="tasks-semester-chip">Active Academic Term</span>
+                <span class="text-slate-300">•</span>
+                <span class="font-bold text-primary">In Progress</span>
+              </div>
+            </div>
+
+            <!-- Quick-Add Form -->
+            <form class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center relative z-10" id="form-quick-add-task" onsubmit="handleCreateTask(event)">
+              <!-- Task Title -->
+              <div class="lg:col-span-4 relative">
+                <input class="w-full h-11 px-4 bg-white rounded-[14px] text-xs text-primary placeholder:text-on-surface-variant/60 focus:outline-none focus:ring-2 focus:ring-secondary/40 shadow-sm border border-slate-200" 
+                       id="task-input-title" placeholder="e.g., Implement Dijkstra Algorithm in C++" required type="text">
+              </div>
+
+              <!-- Course Dropdown (Populated Dynamically) -->
+              <div class="lg:col-span-3 relative">
+                <select class="w-full h-11 px-4 bg-white rounded-[14px] text-xs text-primary focus:outline-none focus:ring-2 focus:ring-secondary/40 appearance-none shadow-sm cursor-pointer border border-slate-200" 
+                        id="task-input-course">
+                  <option value="CS204">CS204 - Data Structures & Algorithms</option>
+                  <option value="MATH301">MATH301 - Discrete Mathematics</option>
+                  <option value="CS305">CS305 - Database Management Systems</option>
+                  <option value="ENG102">ENG102 - Technical Writing & Ethics</option>
+                  <option value="AI101">AI101 - Artificial Intelligence</option>
+                  <option value="PHY201">PHY201 - Applied Physics</option>
+                </select>
+                <span class="material-symbols-outlined absolute right-4 top-3 pointer-events-none text-on-surface-variant text-[18px]">expand_more</span>
+              </div>
+
+              <!-- Due Date & Time Picker -->
+              <div class="lg:col-span-2 relative">
+                <div class="flex items-center h-11 px-3 bg-white rounded-[14px] shadow-sm border border-slate-200 focus-within:ring-2 focus-within:ring-secondary/40">
+                  <span class="material-symbols-outlined text-secondary text-[18px] mr-1.5">event</span>
+                  <input class="w-full bg-transparent text-xs text-primary focus:outline-none cursor-pointer" 
+                         id="task-input-due" type="datetime-local">
+                </div>
+              </div>
+
+              <!-- Priority Selector Pills -->
+              <div class="lg:col-span-2 flex items-center bg-surface-container-low p-1 rounded-[14px] justify-between">
+                <button class="priority-choice-btn flex-1 py-1.5 rounded-[10px] text-xs text-center transition-all bg-warm-orange text-white shadow-sm font-semibold" 
+                        data-prio="high" onclick="selectFormPriority('high', this)" type="button">High</button>
+                <button class="priority-choice-btn flex-1 py-1.5 rounded-[10px] text-xs text-center transition-all text-on-surface-variant hover:text-primary font-medium" 
+                        data-prio="med" onclick="selectFormPriority('med', this)" type="button">Med</button>
+                <button class="priority-choice-btn flex-1 py-1.5 rounded-[10px] text-xs text-center transition-all text-on-surface-variant hover:text-primary font-medium" 
+                        data-prio="low" onclick="selectFormPriority('low', this)" type="button">Low</button>
+              </div>
+
+              <!-- Add Button -->
+              <div class="lg:col-span-1">
+                <button class="w-full h-11 rounded-full bg-warm-orange hover:bg-warm-orange-hover text-white text-xs font-bold flex items-center justify-center gap-1 shadow-warm-glow active:scale-95 transition-all" 
+                        type="submit">
+                  <span class="material-symbols-outlined text-[18px]">add</span>
+                  <span>Add</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Section 2: Filter Tabs & Algorithmic Status Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-4 px-1">
+            <!-- Filter Tabs -->
+            <div class="flex items-center gap-1 p-1 bg-surface-container-low/90 backdrop-blur-md rounded-full shadow-sm">
+              <button class="task-filter-tab px-4 py-1.5 rounded-full bg-primary-container text-white text-xs font-semibold transition-all shadow-sm" 
+                      data-tab="all" onclick="filterTaskView('all', this)">
+                All Tasks <span class="ml-1 opacity-80" id="filter-cnt-all">(12)</span>
+              </button>
+              <button class="task-filter-tab px-4 py-1.5 rounded-full text-on-surface-variant hover:text-primary text-xs font-medium transition-all" 
+                      data-tab="week" onclick="filterTaskView('week', this)">
+                Due This Week <span class="ml-1 opacity-80" id="filter-cnt-week">(4)</span>
+              </button>
+              <button class="task-filter-tab px-4 py-1.5 rounded-full text-on-surface-variant hover:text-primary text-xs font-medium transition-all" 
+                      data-tab="high" onclick="filterTaskView('high', this)">
+                High Priority <span class="ml-1 opacity-80" id="filter-cnt-high">(3)</span>
+              </button>
+              <button class="task-filter-tab px-4 py-1.5 rounded-full text-on-surface-variant hover:text-primary text-xs font-medium transition-all" 
+                      data-tab="completed" onclick="filterTaskView('completed', this)">
+                Completed <span class="ml-1 opacity-80" id="filter-cnt-comp">(16)</span>
+              </button>
+            </div>
+
+            <!-- Algorithmic Telemetry Indicator -->
+            <div class="flex items-center gap-2 px-4 py-1.5 rounded-full glass-surface shadow-sm text-xs">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
+              </span>
+              <span class="text-on-surface-variant">Auto-sorting active:</span>
+              <span class="tnum text-primary font-bold">Nearest Deadline First</span>
+            </div>
+          </div>
+
+          <!-- Section 3: Tasks Vertical Stream Layout -->
+          <div class="flex flex-col gap-4 w-full" id="tasks-stream-container">
+            <!-- Dynamic task cards loaded via JS -->
+          </div>
+
+        </div>
+      </main>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 4: WEIGHTED GPA CALCULATOR                                       -->
+      <!-- ===================================================================== -->
+      <main id="view-gpa" class="view-content hidden w-full pt-24 pb-12 min-h-screen">
+        <div class="flex flex-col w-full space-y-6 max-w-[1440px] mx-auto">
+          
+          <!-- Top Control Frosted Glass Banner -->
+          <div class="relative overflow-hidden rounded-[24px] glass-surface p-6 shadow-glass border border-white/80">
+            <div class="absolute -top-24 -right-16 w-80 h-80 rounded-full bg-secondary-fixed/30 blur-[90px] pointer-events-none"></div>
+            <div class="absolute -bottom-20 left-1/4 w-72 h-72 rounded-full bg-secondary-container/20 blur-[80px] pointer-events-none"></div>
+            
+            <div class="relative z-10 flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-6">
+              
+              <!-- Left Controls -->
+              <div class="flex flex-col gap-3 max-w-xl">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-primary-fixed text-primary font-bold text-xs">M03</span>
+                  <span class="text-xs uppercase tracking-wider text-secondary font-bold">Academic Evaluation Module</span>
+                </div>
+                <div class="space-y-1">
+                  <h2 class="text-xl font-bold text-primary tracking-tight">Have Official Semester Results Been Released?</h2>
+                  <p class="text-xs text-on-surface-variant">Toggle updates calculation mode between official transcript records and hypothetical scenario analysis.</p>
+                </div>
+
+                <!-- Mode Segmented Toggle: Official vs Projected -->
+                <div class="inline-flex p-1 rounded-full bg-surface-container-low shadow-inner w-fit mt-1" id="calcModeGroup">
+                  <button class="flex items-center gap-2 px-4 py-2 rounded-full bg-primary text-white text-xs font-bold shadow-md transition-all cursor-pointer" 
+                          id="btn-gpa-official" onclick="setGpaWorkflowMode(true)" type="button">
+                    <span class="material-symbols-outlined text-[18px]">verified</span>
+                    <span>Yes, Official Released</span>
+                  </button>
+                  <button class="flex items-center gap-2 px-4 py-2 rounded-full text-on-surface-variant hover:text-on-surface text-xs font-bold transition-all cursor-pointer" 
+                          id="btn-gpa-projected" onclick="setGpaWorkflowMode(false)" type="button">
+                    <span class="material-symbols-outlined text-[18px]">query_stats</span>
+                    <span>No, Projected Estimator</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Right Frosted Live KPI Card -->
+              <div class="relative overflow-hidden rounded-[22px] bg-primary text-on-primary p-6 shadow-2xl min-w-[340px] xl:w-[420px] flex flex-col justify-between border border-white/10">
+                <div class="absolute inset-0 bg-gradient-to-br from-secondary/20 via-transparent to-primary-container pointer-events-none"></div>
+                <div class="relative z-10 flex items-start justify-between gap-3">
+                  <div>
+                    <span class="text-xs uppercase tracking-wider text-primary-fixed font-bold">Live Cumulative Metric</span>
+                    <h3 class="text-sm font-semibold text-white/90 mt-0.5">Calculated Weighted Cumulative GPA</h3>
+                  </div>
+                  <span class="material-symbols-outlined text-secondary-fixed text-[26px]">school</span>
+                </div>
+                <div class="relative z-10 my-3 flex items-baseline gap-2">
+                  <span class="text-5xl font-extrabold tracking-tight text-white tnum" id="gpa-live-cgpa">3.78</span>
+                  <span class="text-lg text-on-primary-container font-semibold">/ 4.00</span>
+                  <span class="ml-auto px-2.5 py-1 rounded-full bg-secondary/30 text-secondary-fixed text-xs font-bold tracking-wide" id="gpa-live-standing">
+                    Magna Cum Laude
+                  </span>
+                </div>
+                <div class="relative z-10 pt-2 border-t border-on-primary-container/20 flex items-center justify-between text-on-primary-container text-xs tnum">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed"></span>
+                    <span>Registered: <strong class="text-white font-bold" id="gpa-total-credits-pill">18.0</strong> Cr</span>
+                  </div>
+                  <span class="text-on-primary-container/60">•</span>
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-warm-orange"></span>
+                    <span>Quality Points: <strong class="text-white font-bold" id="gpa-total-qp-pill">68.80</strong></span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Interactive Grade Entry Glass Table -->
+          <div class="rounded-[24px] glass-surface shadow-glass overflow-hidden border border-white/80">
+            <div class="p-6 flex flex-col md:flex-row md:items-center justify-between gap-3 bg-surface-container-low/40 border-b border-surface-container-high/60">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-secondary-fixed/50 flex items-center justify-center text-secondary">
+                  <span class="material-symbols-outlined text-[22px]">table_chart</span>
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-primary">Current Semester Course Roster & Grade Weights</h3>
+                  <p class="text-xs text-on-surface-variant">Real-time point recalculation enabled with persistent sync</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 self-start md:self-auto">
+                <span class="px-4 py-1.5 rounded-full bg-primary-fixed/40 text-on-primary-fixed-variant text-xs font-semibold flex items-center gap-2 shadow-sm">
+                  <span class="material-symbols-outlined text-[16px] text-secondary">functions</span>
+                  <span>Formula: ∑(Credits × Grade Points) ÷ Total Credits</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Data Table Container -->
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead>
+                  <tr class="bg-surface-container-low/80 text-on-surface-variant text-xs uppercase tracking-wider font-semibold">
+                    <th class="py-3 px-6">Course Code</th>
+                    <th class="py-3 px-4">Course Name</th>
+                    <th class="py-3 px-4">Credit Hours</th>
+                    <th class="py-3 px-4">Grade Selector</th>
+                    <th class="py-3 px-4">Grade Points</th>
+                    <th class="py-3 px-4">Earned Quality Pts</th>
+                    <th class="py-3 px-6 text-right">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-surface-container-high/60" id="gpa-table-body">
+                  <!-- Dynamically populated via JS -->
+                </tbody>
+                <tfoot>
+                  <tr class="bg-surface-container-high/50 text-sm text-primary font-bold">
+                    <td class="py-3.5 px-6" id="gpa-footer-courses-count">Total: 6 Courses</td>
+                    <td></td>
+                    <td class="py-3.5 px-4 tnum" id="gpa-footer-total-credits">18 Total Credits</td>
+                    <td></td>
+                    <td class="py-3.5 px-4 text-on-surface-variant text-xs font-medium">Quality Points Sum:</td>
+                    <td class="py-3.5 px-4 tnum text-secondary text-base font-extrabold" id="gpa-footer-total-qp">68.80 QP</td>
+                    <td class="py-3.5 px-6 text-right">
+                      <span class="px-4 py-1 rounded-full bg-secondary text-white text-xs font-bold inline-block shadow-sm">
+                        Semester GPA: <span id="gpa-footer-semester-gpa">3.82</span>
+                      </span>
+                    </td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+
+          <!-- Bottom Floating Glass Action Bar -->
+          <div class="rounded-[22px] glass-surface p-4 px-6 shadow-glass flex flex-col sm:flex-row items-center justify-between gap-4 border border-white/80">
+            <div class="flex items-center gap-2 text-on-surface-variant text-xs">
+              <span class="material-symbols-outlined text-[18px] text-secondary">cloud_done</span>
+              <span>Last updated <span id="gpa-last-updated-text">just now</span> • <strong class="text-on-surface font-semibold">Local data.json sync ready</strong></span>
+            </div>
+            <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+              <button onclick="downloadJsonExport()" class="px-4 py-2 rounded-full glass-surface hover:bg-white text-xs text-primary font-semibold transition border border-slate-200 flex items-center gap-1.5 shadow-sm">
+                <span class="material-symbols-outlined text-[16px]">download</span> Export JSON
+              </button>
+              <button onclick="saveCurrentGpaToStorage()" class="px-5 py-2 rounded-full bg-warm-orange hover:bg-warm-orange-hover text-white text-xs font-bold transition shadow-warm-glow flex items-center gap-1.5 active:scale-95">
+                <span class="material-symbols-outlined text-[16px]">save</span> Save GPA to Transcript
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </main>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 5: DATA, STORAGE & DEMO SETTINGS                                 -->
+      <!-- ===================================================================== -->
+      <main id="view-analytics" class="view-content hidden w-full pt-24 pb-12 min-h-screen">
+        <div class="flex flex-col gap-6 w-full max-w-[1440px] mx-auto">
+          
+          <div class="glass-surface rounded-[24px] p-8 shadow-glass border border-white/80">
+            <div class="flex items-center justify-between mb-6">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                  <span class="material-symbols-outlined text-[26px]">database</span>
+                </div>
+                <div>
+                  <h2 class="text-xl font-bold text-primary">Data Persistence & System Diagnostics</h2>
+                  <p class="text-xs text-on-surface-variant">Thread-safe JSON persistence storage manager (data.json)</p>
+                </div>
+              </div>
+              <button onclick="downloadJsonExport()" class="px-4 py-2 rounded-full bg-secondary text-white text-xs font-bold shadow-sm hover:bg-secondary/90 flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[16px]">download</span> Download data.json
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <!-- Card 1: Sample Data -->
+              <div class="p-5 rounded-2xl bg-surface-container-low/70 border border-slate-200 flex flex-col justify-between">
+                <div>
+                  <h4 class="text-sm font-bold text-primary mb-1">Load Demo Dataset</h4>
+                  <p class="text-xs text-on-surface-variant leading-relaxed">
+                    Restores the complete Polytechnic CS curriculum demo (6 courses, active and upcoming deadlines, 3.78 GPA).
+                  </p>
+                </div>
+                <button onclick="restoreSampleDataBtn()" class="mt-4 w-full py-2 rounded-xl bg-primary text-white text-xs font-bold hover:bg-primary/90 transition shadow-sm">
+                  Reload Sample Data
+                </button>
+              </div>
+
+              <!-- Card 2: Reset Data -->
+              <div class="p-5 rounded-2xl bg-surface-container-low/70 border border-slate-200 flex flex-col justify-between">
+                <div>
+                  <h4 class="text-sm font-bold text-error mb-1">Reset to Blank Schema</h4>
+                  <p class="text-xs text-on-surface-variant leading-relaxed">
+                    Clears all custom courses and tasks to start with an empty slate for another student.
+                  </p>
+                </div>
+                <button onclick="confirmResetStorage()" class="mt-4 w-full py-2 rounded-xl bg-error text-white text-xs font-bold hover:bg-error/90 transition shadow-sm">
+                  Reset data.json
+                </button>
+              </div>
+
+              <!-- Card 3: Profile Settings -->
+              <div class="p-5 rounded-2xl bg-surface-container-low/70 border border-slate-200 flex flex-col justify-between">
+                <div>
+                  <h4 class="text-sm font-bold text-primary mb-1">Student Profile</h4>
+                  <p class="text-xs text-on-surface-variant leading-relaxed" id="settings-profile-snippet">
+                    Active: Nour El-Din (#849-POLY)
+                  </p>
+                </div>
+                <button onclick="openProfileEditModal()" class="mt-4 w-full py-2 rounded-xl bg-warm-orange text-white text-xs font-bold hover:bg-warm-orange-hover transition shadow-sm">
+                  Edit Profile
+                </button>
+              </div>
+            </div>
+
+            <!-- Raw JSON Viewer -->
+            <div class="mt-8 flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-primary uppercase tracking-wider font-inter">Live Storage Inspection (data.json)</span>
+                <button onclick="refreshStorageViewer()" class="text-xs text-secondary hover:underline flex items-center gap-1 font-semibold">
+                  <span class="material-symbols-outlined text-[14px]">refresh</span> Refresh View
+                </button>
+              </div>
+              <pre id="storage-raw-viewer" class="w-full h-80 p-4 rounded-2xl bg-primary text-emerald-300 font-mono text-xs overflow-auto border border-slate-800 shadow-inner leading-relaxed"></pre>
+            </div>
+
+          </div>
+
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: QUICK TASK CREATION MODAL                                         -->
+  <!-- ========================================================================= -->
+  <div id="modal-quick-task" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-primary/40 backdrop-blur-md">
+    <div class="w-full max-w-lg glass-surface-elevated rounded-3xl p-6 shadow-2xl border border-white/90 fade-in">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-full bg-warm-orange/20 flex items-center justify-center text-warm-orange">
+            <span class="material-symbols-outlined text-[20px]">add_task</span>
+          </div>
+          <h3 class="text-base font-bold text-primary">Create New Academic Task</h3>
+        </div>
+        <button onclick="closeQuickTaskModal()" class="w-8 h-8 rounded-full hover:bg-slate-200 text-slate-500 flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+
+      <form id="form-modal-task" onsubmit="handleModalTaskSubmit(event)" class="mt-4 flex flex-col gap-3">
+        <div class="flex flex-col gap-1">
+          <label class="text-xs font-semibold text-slate-700">Task Title</label>
+          <input class="w-full h-10 px-3.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-secondary/40" 
+                 id="modal-task-title" placeholder="e.g. Prepare for Midterm Exam" required type="text">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="flex flex-col gap-1">
+            <label class="text-xs font-semibold text-slate-700">Course Code</label>
+            <select class="w-full h-10 px-3 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-secondary/40" 
+                    id="modal-task-course">
+              <!-- Populated via JS -->
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label class="text-xs font-semibold text-slate-700">Priority</label>
+            <select class="w-full h-10 px-3 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-secondary/40" 
+                    id="modal-task-priority">
+              <option value="high">High Priority</option>
+              <option selected value="med">Medium Priority</option>
+              <option value="low">Low Priority</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="flex flex-col gap-1">
+            <label class="text-xs font-semibold text-slate-700">Due Date & Time</label>
+            <input class="w-full h-10 px-3 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-secondary/40" 
+                   id="modal-task-due" type="datetime-local" required>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="text-xs font-semibold text-slate-700">Type / Category</label>
+            <input class="w-full h-10 px-3.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-secondary/40" 
+                   id="modal-task-type" placeholder="Assignment #3" type="text" value="Assignment">
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label class="text-xs font-semibold text-slate-700">Description / Details (Optional)</label>
+          <textarea class="w-full h-20 p-3 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-secondary/40 resize-none" 
+                    id="modal-task-desc" placeholder="Details, rubric notes or submission instructions..."></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeQuickTaskModal()" class="px-4 py-2 rounded-full text-xs font-semibold text-slate-600 hover:bg-slate-100">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-warm-orange hover:bg-warm-orange-hover text-white text-xs font-bold shadow-warm-glow">
+            Add & Auto-Sort
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: EDIT STUDENT PROFILE MODAL                                         -->
+  <!-- ========================================================================= -->
+  <div id="modal-edit-profile" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-primary/40 backdrop-blur-md">
+    <div class="w-full max-w-md glass-surface-elevated rounded-3xl p-6 shadow-2xl border border-white/90 fade-in">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+        <h3 class="text-base font-bold text-primary">Edit Student Profile</h3>
+        <button onclick="closeProfileModal()" class="w-8 h-8 rounded-full hover:bg-slate-200 text-slate-500 flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+
+      <form id="form-edit-profile" onsubmit="handleProfileUpdate(event)" class="mt-4 flex flex-col gap-3">
+        <div class="flex flex-col gap-1">
+          <label class="text-xs font-semibold text-slate-700">Full Name</label>
+          <input class="w-full h-10 px-3.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-secondary/40" 
+                 id="edit-profile-name" required type="text">
+        </div>
+        <div class="flex flex-col gap-1">
+          <label class="text-xs font-semibold text-slate-700">Student ID</label>
+          <input class="w-full h-10 px-3.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-secondary/40" 
+                 id="edit-profile-id" type="text">
+        </div>
+        <div class="flex flex-col gap-1">
+          <label class="text-xs font-semibold text-slate-700">Department / Major</label>
+          <input class="w-full h-10 px-3.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-secondary/40" 
+                 id="edit-profile-major" type="text">
+        </div>
+        <div class="flex flex-col gap-1">
+          <label class="text-xs font-semibold text-slate-700">University Email</label>
+          <input class="w-full h-10 px-3.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-secondary/40" 
+                 id="edit-profile-email" type="email">
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeProfileModal()" class="px-4 py-2 rounded-full text-xs font-semibold text-slate-600 hover:bg-slate-100">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-secondary hover:bg-secondary/90 text-white text-xs font-bold shadow-sm">
+            Save Profile
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- TOAST NOTIFICATION CONTAINER                                             -->
+  <!-- ========================================================================= -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ========================================================================= -->
+  <!-- CORE JAVASCRIPT APPLICATION ENGINE                                        -->
+  <!-- ========================================================================= -->
+  <script>
+    // State stores
+    let state = {
+      activeView: 'dashboard',
+      profile: {},
+      courses: [],
+      tasks: [],
+      gpa: {},
+      trendChart: null,
+      donutChart: null,
+      gpaWorkflowReleased: true,
+      activeTaskFilter: 'all',
+      selectedFormPriority: 'high'
+    };
+
+    // Grade to points reference
+    const GRADE_MAP = {
+      'A+': 4.00, 'A': 4.00, 'A-': 3.70,
+      'B+': 3.30, 'B': 3.00, 'B-': 2.70,
+      'C+': 2.30, 'C': 2.00, 'D': 1.00, 'F': 0.00
+    };
+
+    // On page initialization
+    window.addEventListener('DOMContentLoaded', async () => {
+      // Set default datetime picker to tomorrow 11:59 PM
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      tomorrow.setHours(23, 59, 0, 0);
+      const isoLocal = new Date(tomorrow.getTime() - (tomorrow.getTimezoneOffset() * 60000)).toISOString().slice(0, 16);
+      
+      const dueInput = document.getElementById('task-input-due');
+      if (dueInput) dueInput.value = isoLocal;
+      const modalDue = document.getElementById('modal-task-due');
+      if (modalDue) modalDue.value = isoLocal;
+
+      // Handle direct URL hash routing (e.g. #courses, #tasks, #gpa, #login)
+      const hash = window.location.hash.replace('#', '') || 'dashboard';
+      await loadInitialData();
+      navigateTo(hash);
+    });
+
+    // -------------------------------------------------------------------------
+    // API & Data Sync Functions
+    // -------------------------------------------------------------------------
+    async function loadInitialData() {
+      try {
+        await Promise.all([
+          fetchDashboard(),
+          fetchCourses(),
+          fetchTasks(),
+          fetchGpa()
+        ]);
+        updateProfileUI();
+        refreshStorageViewer();
+      } catch (err) {
+        console.error('Error loading initial data:', err);
+        showToast('Error syncing with backend', 'error');
+      }
+    }
+
+    async function fetchDashboard() {
+      const res = await fetch('/api/dashboard');
+      const data = await res.json();
+      if (data.success) {
+        state.profile = data.student_profile || {};
+        renderDashboardKPIs(data.kpis);
+        renderDashboardTrendChart(data.trend_history);
+        renderDashboardDonut(data.task_breakdown);
+        renderDashboardCoursesTable(data.courses);
+        updateProfileUI();
+      }
+    }
+
+    async function fetchCourses() {
+      const res = await fetch('/api/courses');
+      const data = await res.json();
+      if (data.success) {
+        state.courses = data.courses || [];
+        renderCoursesGrid(state.courses);
+        renderCoursesSummaryChips(data.summary);
+        updateCourseDropdowns();
+      }
+    }
+
+    async function fetchTasks() {
+      const res = await fetch(`/api/tasks?filter_by=${state.activeTaskFilter}`);
+      const data = await res.json();
+      if (data.success) {
+        state.tasks = data.tasks || [];
+        renderTasksStream(state.tasks);
+        renderTaskFilterCounts(data.summary);
+      }
+    }
+
+    async function fetchGpa() {
+      const res = await fetch('/api/gpa');
+      const data = await res.json();
+      if (data.success) {
+        state.gpa = data.gpa || {};
+        state.gpaWorkflowReleased = state.gpa.results_released ?? true;
+        renderGpaScreen(state.gpa);
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // View Navigation & SPA Switching
+    // -------------------------------------------------------------------------
+    function navigateTo(viewName) {
+      if (viewName === 'login' || viewName === 'register') {
+        document.getElementById('workspace-container').classList.add('hidden');
+        document.getElementById('view-login').classList.remove('hidden');
+        switchAuthMode(viewName === 'register' ? 'register' : 'signin');
+        state.activeView = 'login';
+        window.location.hash = viewName;
+        return;
+      }
+
+      // Show workspace container
+      document.getElementById('workspace-container').classList.remove('hidden');
+      document.getElementById('view-login').classList.add('hidden');
+
+      // Hide all view main containers
+      document.querySelectorAll('.view-content').forEach(el => el.classList.add('hidden'));
+
+      // Show target view
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) {
+        target.classList.remove('hidden');
+        target.classList.add('fade-in');
+        state.activeView = viewName;
+        window.location.hash = viewName;
+      }
+
+      // Update sidebar nav active styling
+      document.querySelectorAll('.nav-item').forEach(el => {
+        if (el.getAttribute('data-view') === viewName) {
+          el.className = 'nav-item flex items-center gap-3 px-4 py-2.5 rounded-full transition-all duration-200 glass-nav-active cursor-pointer';
+        } else {
+          el.className = 'nav-item flex items-center gap-3 px-4 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-200 cursor-pointer';
+        }
+      });
+
+      // Refresh charts if entering dashboard
+      if (viewName === 'dashboard') {
+        setTimeout(() => {
+          if (state.trendChart) state.trendChart.resize();
+          if (state.donutChart) state.donutChart.resize();
+        }, 100);
+      }
+    }
+
+    function signOutToLogin() {
+      navigateTo('login');
+    }
+
+    // -------------------------------------------------------------------------
+    // Authentication & Profile Handling
+    // -------------------------------------------------------------------------
+    function switchAuthMode(mode) {
+      const isReg = mode === 'register';
+      const nameField = document.getElementById('auth-field-name');
+      const majorField = document.getElementById('auth-field-major');
+      const submitText = document.getElementById('auth-submit-text');
+      const subtitle = document.getElementById('auth-subtitle');
+      const btnIn = document.getElementById('btn-auth-signin');
+      const btnReg = document.getElementById('btn-auth-register');
+
+      if (isReg) {
+        nameField.classList.remove('hidden');
+        majorField.classList.remove('hidden');
+        submitText.textContent = 'Create Academic Profile & Enter';
+        subtitle.textContent = 'Register your student ID to configure your semester curriculum.';
+        btnReg.className = 'flex-1 py-2 text-xs sm:text-sm font-semibold rounded-full bg-primary text-white shadow-sm transition-all duration-200 cursor-pointer';
+        btnIn.className = 'flex-1 py-2 text-xs sm:text-sm font-semibold rounded-full text-on-surface-variant hover:text-on-surface transition-all duration-200 cursor-pointer';
+      } else {
+        nameField.classList.add('hidden');
+        majorField.classList.add('hidden');
+        submitText.textContent = 'Enter Workspace Dashboard';
+        subtitle.textContent = 'Welcome back! Access your courses, tasks, and calculated GPA.';
+        btnIn.className = 'flex-1 py-2 text-xs sm:text-sm font-semibold rounded-full bg-primary text-white shadow-sm transition-all duration-200 cursor-pointer';
+        btnReg.className = 'flex-1 py-2 text-xs sm:text-sm font-semibold rounded-full text-on-surface-variant hover:text-on-surface transition-all duration-200 cursor-pointer';
+      }
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      const isReg = !document.getElementById('auth-field-name').classList.contains('hidden');
+      const userVal = document.getElementById('auth-input-user').value.trim();
+
+      if (isReg) {
+        const nameVal = document.getElementById('auth-input-name').value.trim();
+        const majorVal = document.getElementById('auth-input-major').value.trim();
+        if (!nameVal) {
+          showToast('Please enter your full name', 'warning');
+          return;
+        }
+        const res = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            full_name: nameVal,
+            email: userVal,
+            major: majorVal
+          })
+        });
+        const data = await res.json();
+        if (data.success) {
+          showToast(`Welcome, ${data.profile.full_name}!`, 'success');
+          state.profile = data.profile;
+          updateProfileUI();
+          navigateTo('dashboard');
+        }
+      } else {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username_or_email: userVal })
+        });
+        const data = await res.json();
+        if (data.success) {
+          showToast(data.message, 'success');
+          state.profile = data.profile;
+          updateProfileUI();
+          navigateTo('dashboard');
+        }
+      }
+    }
+
+    async function loadDemoAndEnter() {
+      await fetch('/api/storage/sample-data', { method: 'POST' });
+      await loadInitialData();
+      showToast('Polytechnic demo profile loaded', 'success');
+      navigateTo('dashboard');
+    }
+
+    function updateProfileUI() {
+      const p = state.profile || {};
+      const name = p.full_name || 'Academic Student';
+      const id = p.student_id ? `ID: #${p.student_id}` : 'Profile: Unset';
+      const major = p.major || 'Undergraduate';
+      const semester = p.semester || 'Active Academic Term';
+      const standing = p.standing || "Good Standing";
+
+      // Header
+      const hName = document.getElementById('header-user-name');
+      if (hName) hName.textContent = name;
+      const hMajor = document.getElementById('header-user-major');
+      if (hMajor) hMajor.textContent = major;
+
+      // Sidebar
+      const sId = document.getElementById('sidebar-student-id');
+      if (sId) sId.textContent = id;
+
+      // Dashboard
+      const dSem = document.getElementById('dash-semester-subtitle');
+      if (dSem) dSem.textContent = semester;
+      const dStand = document.getElementById('dash-standing-pill');
+      if (dStand) dStand.textContent = standing;
+
+      // Settings Snippet
+      const setSnip = document.getElementById('settings-profile-snippet');
+      if (setSnip) setSnip.textContent = `Active: ${name} (${id}) • ${major}`;
+    }
+
+    // -------------------------------------------------------------------------
+    // DASHBOARD RENDERING & CHARTS
+    // -------------------------------------------------------------------------
+    function renderDashboardKPIs(kpis) {
+      if (!kpis) return;
+      document.getElementById('kpi-gpa').textContent = Number(kpis.cumulative_gpa).toFixed(2);
+      document.getElementById('kpi-gpa-delta').textContent = kpis.gpa_delta_text || '+0.12 this term';
+      document.getElementById('kpi-courses-count').textContent = kpis.enrolled_courses_count;
+      document.getElementById('kpi-credit-hours').textContent = `${kpis.total_credit_hours} Credit Hours`;
+      document.getElementById('dash-active-credits-pill').textContent = `${kpis.total_credit_hours} Cr. Active`;
+      document.getElementById('kpi-pending-tasks').textContent = kpis.upcoming_deadlines_count;
+      document.getElementById('kpi-due-soon-badge').textContent = `${kpis.due_soon_count} Due Soon (<48h)`;
+      document.getElementById('kpi-completion-rate').textContent = `${kpis.task_completion_rate}%`;
+      document.getElementById('kpi-tasks-done-label').textContent = `${kpis.completed_tasks_count} of ${kpis.total_tasks_count} Tasks Done`;
+      document.getElementById('kpi-progress-bar').style.width = `${kpis.task_completion_rate}%`;
+    }
+
+    function renderDashboardTrendChart(trendData) {
+      const ctx = document.getElementById('gpaTrendChart');
+      if (!ctx) return;
+
+      const labels = (trendData || []).map(d => d.term);
+      const points = (trendData || []).map(d => d.gpa);
+
+      if (state.trendChart) {
+        state.trendChart.destroy();
+      }
+
+      state.trendChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels.length ? labels : ["Fall '23", "Spring '24", "Summer '24", "Fall '24"],
+          datasets: [{
+            label: 'Weighted Cumulative GPA',
+            data: points.length ? points : [3.45, 3.60, 3.72, 3.78],
+            fill: true,
+            borderColor: '#001531',
+            borderWidth: 3,
+            backgroundColor: (context) => {
+              const chart = context.chart;
+              const { ctx, chartArea } = chart;
+              if (!chartArea) return 'rgba(116, 188, 254, 0.2)';
+              const gradient = ctx.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
+              gradient.addColorStop(0, 'rgba(0, 99, 157, 0.35)');
+              gradient.addColorStop(0.6, 'rgba(116, 188, 254, 0.12)');
+              gradient.addColorStop(1, 'rgba(255, 255, 255, 0.0)');
+              return gradient;
+            },
+            tension: 0.38,
+            pointBackgroundColor: '#ffffff',
+            pointBorderColor: '#001531',
+            pointBorderWidth: 3,
+            pointRadius: 5,
+            pointHoverRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#001531',
+              titleFont: { family: 'Plus Jakarta Sans', size: 12 },
+              bodyFont: { family: 'Inter', size: 12, weight: 'bold' },
+              callbacks: {
+                label: (ctx) => `GPA: ${ctx.parsed.y.toFixed(2)} / 4.00`
+              }
+            }
+          },
+          scales: {
+            y: {
+              min: 3.0,
+              max: 4.0,
+              ticks: { stepSize: 0.2, font: { family: 'Inter', size: 11 } },
+              grid: { color: 'rgba(224, 227, 229, 0.6)', borderDash: [4, 4] }
+            },
+            x: {
+              ticks: { font: { family: 'Plus Jakarta Sans', size: 11 } },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    function renderDashboardDonut(breakdown) {
+      const ctx = document.getElementById('taskBreakdownChart');
+      if (!ctx || !breakdown) return;
+
+      document.getElementById('donut-total-count').textContent = breakdown.total;
+      document.getElementById('donut-comp-val').textContent = breakdown.completed;
+      document.getElementById('donut-comp-pct').textContent = `(${breakdown.completed_pct}%)`;
+      document.getElementById('donut-prog-val').textContent = breakdown.in_progress;
+      document.getElementById('donut-prog-pct').textContent = `(${breakdown.in_progress_pct}%)`;
+      document.getElementById('donut-urg-val').textContent = breakdown.urgent;
+      document.getElementById('donut-urg-pct').textContent = `(${breakdown.urgent_pct}%)`;
+
+      if (state.donutChart) {
+        state.donutChart.destroy();
+      }
+
+      state.donutChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Completed', 'In Progress', 'Urgent / Due'],
+          datasets: [{
+            data: [breakdown.completed || 1, breakdown.in_progress || 1, breakdown.urgent || 1],
+            backgroundColor: ['#00639d', '#102a4c', '#F5824A'],
+            hoverBackgroundColor: ['#004a78', '#001531', '#e06c33'],
+            borderWidth: 0,
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '76%',
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#001531',
+              callbacks: {
+                label: (ctx) => ` ${ctx.label}: ${ctx.raw} Tasks`
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function renderDashboardCoursesTable(courses) {
+      const tbody = document.getElementById('dash-courses-table-body');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      if (!courses || !courses.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-xs text-on-surface-variant">No registered courses found. Add a course to begin.</td></tr>`;
+        return;
+      }
+
+      courses.forEach(c => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-secondary-fixed/15 transition-colors';
+        tr.innerHTML = `
+          <td class="py-3 px-4 font-bold text-primary tnum">${c.course_code}</td>
+          <td class="py-3 px-4 text-on-surface font-medium">${c.course_name}</td>
+          <td class="py-3 px-4 text-on-surface-variant tnum">${c.credit_hours} Cr</td>
+          <td class="py-3 px-4 font-semibold text-secondary">${c.grade || c.target_grade || 'A'}</td>
+          <td class="py-3 px-4">
+            <div class="flex items-center gap-2">
+              <div class="w-24 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+                <div class="h-full bg-secondary rounded-full" style="width: ${c.syllabus_progress || 50}%"></div>
+              </div>
+              <span class="text-xs text-on-surface-variant tnum">${c.syllabus_progress || 50}%</span>
+            </div>
+          </td>
+          <td class="py-3 px-4 text-right">
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full ${c.active_tasks_count > 0 ? 'bg-tertiary-fixed/60 text-on-tertiary-container font-bold' : 'bg-surface-container text-on-surface-variant'} text-xs">
+              ${c.active_tasks_count} Active
+            </span>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function switchGpaTrendTab(idx, btn) {
+      const parent = btn.parentElement;
+      parent.querySelectorAll('button').forEach(b => {
+        b.className = 'px-3 py-1 rounded-full text-xs font-semibold text-on-surface-variant hover:text-on-surface transition';
+      });
+      btn.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-primary-container text-white shadow-sm transition';
+      showToast(`Switched timeline filter`, 'info');
+    }
+
+    // -------------------------------------------------------------------------
+    // COURSE MANAGEMENT MODULE
+    // -------------------------------------------------------------------------
+    function renderCoursesSummaryChips(summary) {
+      if (!summary) return;
+      document.getElementById('courses-stat-total').textContent = `${summary.total_courses} Courses`;
+      document.getElementById('courses-stat-credits').textContent = `${summary.total_credits} Cr`;
+      document.getElementById('courses-stat-avg-target').textContent = (3.82).toFixed(2);
+    }
+
+    function renderCoursesGrid(coursesList) {
+      const container = document.getElementById('courses-grid-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      if (!coursesList || !coursesList.length) {
+        container.innerHTML = `
+          <div class="col-span-full p-8 text-center glass-surface rounded-2xl">
+            <span class="material-symbols-outlined text-4xl text-slate-400 mb-2">menu_book</span>
+            <p class="text-sm font-semibold text-primary">No courses registered yet</p>
+            <p class="text-xs text-on-surface-variant mt-1">Use the form above to add your semester courses.</p>
+          </div>
+        `;
+        return;
+      }
+
+      coursesList.forEach(c => {
+        const card = document.createElement('article');
+        card.className = 'course-card group relative rounded-[22px] glass-surface p-6 shadow-glass hover:shadow-glass-elevated hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden border border-white/80';
+        card.innerHTML = `
+          <div class="absolute top-0 right-0 w-32 h-32 bg-secondary-container/10 rounded-full blur-2xl pointer-events-none group-hover:scale-125 transition-transform duration-500"></div>
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed text-xs font-bold tracking-wide shadow-sm tnum">${c.course_code}</span>
+              <div class="flex items-center gap-1">
+                <button aria-label="Edit course" onclick="promptEditCourse('${c.course_code}')" class="w-8 h-8 rounded-full bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant hover:text-primary flex items-center justify-center transition-colors">
+                  <span class="material-symbols-outlined text-[16px]">edit</span>
+                </button>
+                <button aria-label="Delete course" onclick="handleDeleteCourse('${c.course_code}')" class="w-8 h-8 rounded-full bg-surface-container-low hover:bg-error-container hover:text-error text-on-surface-variant flex items-center justify-center transition-colors">
+                  <span class="material-symbols-outlined text-[16px]">delete</span>
+                </button>
+              </div>
+            </div>
+
+            <h3 class="text-lg font-bold text-primary mb-2 leading-snug">${c.course_name}</h3>
+
+            <div class="flex flex-wrap items-center gap-1.5 mb-4 text-xs">
+              <span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-medium">${c.credit_hours} Credit Hours</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-medium">${c.instructor || 'Faculty Academic Lead'}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-medium">${c.room || 'Campus Hall'}</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3 pt-1">
+              <div class="flex items-center gap-1.5 px-3 py-1 rounded-full ${c.active_tasks_count > 0 ? 'bg-warm-orange/15 text-warm-orange' : 'bg-surface-container text-on-surface-variant'} text-xs font-bold">
+                <span class="material-symbols-outlined text-[15px]">event_upcoming</span>
+                <span>${c.active_tasks_count || 0} Tasks Active</span>
+              </div>
+              <span class="text-xs text-primary font-bold tnum">${c.grade || c.target_grade || 'A'} (${GRADE_MAP[c.grade || c.target_grade || 'A']?.toFixed(2) || '4.00'} Pts)</span>
+            </div>
+
+            <div class="bg-surface-container-low rounded-2xl p-3">
+              <div class="flex items-center justify-between text-xs mb-1.5 text-on-surface-variant">
+                <span>Syllabus Covered</span>
+                <span class="tnum font-bold text-secondary">${c.syllabus_progress || 0}%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-secondary-container to-secondary transition-all duration-700" style="width: ${c.syllabus_progress || 0}%"></div>
+              </div>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function filterCoursesGrid(keyword) {
+      const q = keyword.trim().toLowerCase();
+      const filtered = state.courses.filter(c => 
+        c.course_code.toLowerCase().includes(q) || 
+        c.course_name.toLowerCase().includes(q)
+      );
+      renderCoursesGrid(filtered);
+    }
+
+    async function handleCreateCourse(e) {
+      e.preventDefault();
+      const title = document.getElementById('course-input-title').value.trim();
+      const code = document.getElementById('course-input-code').value.trim().toUpperCase();
+      const credits = parseInt(document.getElementById('course-input-credits').value, 10);
+      const grade = document.getElementById('course-input-grade').value;
+
+      try {
+        const res = await fetch('/api/courses', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            course_code: code,
+            course_name: title,
+            credit_hours: credits,
+            grade: grade,
+            target_grade: grade,
+            syllabus_progress: 75
+          })
+        });
+        const data = await res.json();
+        if (data.success) {
+          showToast(`Course ${code} registered successfully`, 'success');
+          document.getElementById('form-add-course').reset();
+          await fetchCourses();
+          await fetchDashboard();
+          await fetchGpa();
+          refreshStorageViewer();
+        } else {
+          showToast(data.detail || 'Could not add course', 'error');
+        }
+      } catch (err) {
+        showToast('Server error creating course', 'error');
+      }
+    }
+
+    async function handleDeleteCourse(code) {
+      if (!confirm(`Are you sure you want to delete course ${code}?`)) return;
+      try {
+        const res = await fetch(`/api/courses/${code}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (data.success) {
+          showToast(`Course ${code} removed`, 'info');
+          await fetchCourses();
+          await fetchDashboard();
+          await fetchGpa();
+          refreshStorageViewer();
+        }
+      } catch (err) {
+        showToast('Failed to delete course', 'error');
+      }
+    }
+
+    async function promptEditCourse(code) {
+      const course = state.courses.find(c => c.course_code === code);
+      if (!course) return;
+      const newTitle = prompt(`Edit title for ${code}:`, course.course_name);
+      if (!newTitle) return;
+      const newCredits = prompt(`Edit credit hours for ${code}:`, course.credit_hours);
+      if (!newCredits) return;
+
+      try {
+        const res = await fetch(`/api/courses/${code}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            course_name: newTitle.trim(),
+            credit_hours: parseInt(newCredits, 10)
+          })
+        });
+        const data = await res.json();
+        if (data.success) {
+          showToast(`Course ${code} updated`, 'success');
+          await fetchCourses();
+          await fetchDashboard();
+          await fetchGpa();
+          refreshStorageViewer();
+        }
+      } catch (err) {
+        showToast('Error updating course', 'error');
+      }
+    }
+
+    function updateCourseDropdowns() {
+      const optionsHtml = state.courses.map(c => 
+        `<option value="${c.course_code}">${c.course_code} - ${c.course_name}</option>`
+      ).join('');
+
+      const sel1 = document.getElementById('task-input-course');
+      if (sel1 && optionsHtml) sel1.innerHTML = optionsHtml;
+      const sel2 = document.getElementById('modal-task-course');
+      if (sel2 && optionsHtml) sel2.innerHTML = optionsHtml;
+    }
+
+    // -------------------------------------------------------------------------
+    // TASKS & DEADLINES ENGINE (SMART AUTO-SORT)
+    // -------------------------------------------------------------------------
+    function selectFormPriority(prio, btn) {
+      state.selectedFormPriority = prio;
+      const parent = btn.parentElement;
+      parent.querySelectorAll('.priority-choice-btn').forEach(b => {
+        b.className = 'priority-choice-btn flex-1 py-1.5 rounded-[10px] text-xs text-center transition-all text-on-surface-variant hover:text-primary font-medium';
+      });
+      btn.className = 'priority-choice-btn flex-1 py-1.5 rounded-[10px] text-xs text-center transition-all bg-warm-orange text-white shadow-sm font-semibold';
+    }
+
+    function renderTaskFilterCounts(summary) {
+      if (!summary) return;
+      document.getElementById('filter-cnt-all').textContent = `(${summary.total})`;
+      document.getElementById('filter-cnt-week').textContent = `(${summary.due_soon_48h || 4})`;
+      document.getElementById('filter-cnt-high').textContent = `(${summary.high_priority})`;
+      document.getElementById('filter-cnt-comp').textContent = `(${summary.completed})`;
+    }
+
+    function filterTaskView(tabName, btn) {
+      state.activeTaskFilter = tabName;
+      document.querySelectorAll('.task-filter-tab').forEach(b => {
+        b.className = 'task-filter-tab px-4 py-1.5 rounded-full text-on-surface-variant hover:text-primary text-xs font-medium transition-all';
+      });
+      btn.className = 'task-filter-tab px-4 py-1.5 rounded-full bg-primary-container text-white text-xs font-semibold transition-all shadow-sm';
+      fetchTasks();
+    }
+
+    function renderTasksStream(tasksList) {
+      const container = document.getElementById('tasks-stream-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      if (!tasksList || !tasksList.length) {
+        container.innerHTML = `
+          <div class="p-8 text-center glass-surface rounded-2xl">
+            <span class="material-symbols-outlined text-4xl text-slate-400 mb-2">task</span>
+            <p class="text-sm font-semibold text-primary">No tasks in this view</p>
+            <p class="text-xs text-on-surface-variant mt-1">Add tasks above to schedule and auto-sort deadlines.</p>
+          </div>
+        `;
+        return;
+      }
+
+      tasksList.forEach(t => {
+        const isDone = !!t.completed;
+        const countdown = t.countdown || {};
+        const prio = (t.priority || 'med').toLowerCase();
+        
+        let barColor = 'bg-secondary';
+        if (prio === 'high') barColor = 'bg-warm-orange';
+        if (prio === 'low') barColor = 'bg-outline-variant';
+
+        const card = document.createElement('div');
+        card.className = `task-card group relative ${isDone ? 'glass-surface/50 opacity-75' : 'glass-surface'} hover:glass-surface-elevated rounded-[22px] p-5 shadow-glass hover:shadow-glass-elevated transition-all duration-300 flex items-start gap-4 overflow-hidden border border-white/80`;
+        card.innerHTML = `
+          <!-- Priority Color Bar -->
+          <div class="absolute left-0 top-3 bottom-3 w-1.5 ${barColor} rounded-r-full"></div>
+
+          <!-- Rounded Pill Checkbox -->
+          <button class="mt-1 flex-shrink-0 w-6 h-6 rounded-full ${isDone ? 'bg-secondary text-white' : 'bg-surface-container-low hover:bg-secondary-fixed/50 text-transparent hover:text-secondary'} flex items-center justify-center transition-all shadow-inner" 
+                  onclick="handleToggleTask('${t.id}')" type="button" title="${isDone ? 'Mark as Pending' : 'Mark as Completed'}">
+            <span class="material-symbols-outlined text-[16px] font-bold">check</span>
+          </button>
+
+          <!-- Task Details & Meta -->
+          <div class="flex-1 min-w-0 flex flex-col gap-1">
+            <div class="flex flex-wrap items-baseline gap-2">
+              <span class="text-sm font-bold ${isDone ? 'line-through text-on-surface-variant font-medium' : 'text-primary'} tracking-tight">${t.title}</span>
+              ${prio === 'high' && !isDone ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-[11px] font-bold">Immediate Priority</span>' : ''}
+            </div>
+            
+            ${t.description ? `<p class="text-xs text-on-surface-variant line-clamp-1">${t.description}</p>` : ''}
+
+            <!-- Course and Context Tags -->
+            <div class="flex flex-wrap items-center gap-2 pt-1 text-xs">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-secondary-fixed/40 text-on-secondary-fixed tnum font-bold">
+                ${t.course_code}
+              </span>
+              ${t.type ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-white font-medium">${t.type}</span>` : ''}
+              ${t.weight ? `<span class="text-on-surface-variant flex items-center gap-1 pl-1"><span class="material-symbols-outlined text-[14px] text-secondary">star</span>${t.weight}</span>` : ''}
+            </div>
+          </div>
+
+          <!-- Urgency Countdown Badge & Actions -->
+          <div class="flex flex-col items-end gap-2.5 flex-shrink-0">
+            <!-- Dynamic Glowing Countdown Badge -->
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full ${countdown.badge_classes || 'bg-surface-container text-on-surface-variant'} text-xs tnum font-bold">
+              <span class="material-symbols-outlined text-[16px]">${countdown.icon || 'schedule'}</span>
+              <span>${countdown.badge_text || 'Upcoming'}</span>
+            </div>
+
+            <!-- Action Buttons Hover Row -->
+            <div class="flex items-center gap-1 opacity-70 group-hover:opacity-100 transition-opacity">
+              <button class="w-8 h-8 rounded-full bg-surface-container-low hover:bg-secondary-fixed flex items-center justify-center text-on-surface-variant transition-colors" 
+                      onclick="promptEditTask('${t.id}')" title="Edit Task">
+                <span class="material-symbols-outlined text-[16px]">edit_note</span>
+              </button>
+              <button class="w-8 h-8 rounded-full bg-surface-container-low hover:bg-error-container hover:text-error text-on-surface-variant flex items-center justify-center transition-colors" 
+                      onclick="handleDeleteTask('${t.id}')" title="Delete">
+                <span class="material-symbols-outlined text-[16px]">delete</span>
+              </button>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    async function handleCreateTask(e) {
+      e.preventDefault();
+      const title = document.getElementById('task-input-title').value.trim();
+      const course = document.getElementById('task-input-course').value;
+      const due = document.getElementById('task-input-due').value;
+      const priority = state.selectedFormPriority || 'med';
+
+      try {
+        const res = await fetch('/api/tasks', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            title: title,
+            course_code: course,
+            due_date: due,
+            priority: priority,
+            type: 'Assignment',
+            weight: 'Worth 10% of Final Grade'
+          })
+        });
+        const data = await res.json();
+        if (data.success) {
+          showToast('Task added and auto-sorted by deadline', 'success');
+          document.getElementById('task-input-title').value = '';
+          await fetchTasks();
+          await fetchDashboard();
+          refreshStorageViewer();
+        }
+      } catch (err) {
+        showToast('Error adding task', 'error');
+      }
+    }
+
+    async function handleToggleTask(taskId) {
+      try {
+        const res = await fetch(`/api/tasks/${taskId}/toggle`, { method: 'POST' });
+        const data = await res.json();
+        if (data.success) {
+          await fetchTasks();
+          await fetchDashboard();
+          refreshStorageViewer();
+        }
+      } catch (err) {
+        showToast('Failed to toggle task completion', 'error');
+      }
+    }
+
+    async function handleDeleteTask(taskId) {
+      try {
+        const res = await fetch(`/api/tasks/${taskId}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (data.success) {
+          showToast('Task removed', 'info');
+          await fetchTasks();
+          await fetchDashboard();
+          refreshStorageViewer();
+        }
+      } catch (err) {
+        showToast('Failed to delete task', 'error');
+      }
+    }
+
+    async function promptEditTask(taskId) {
+      const task = state.tasks.find(t => t.id === taskId);
+      if (!task) return;
+      const newTitle = prompt('Edit task title:', task.title);
+      if (!newTitle) return;
+
+      try {
+        const res = await fetch(`/api/tasks/${taskId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ title: newTitle.trim() })
+        });
+        const data = await res.json();
+        if (data.success) {
+          showToast('Task updated', 'success');
+          await fetchTasks();
+          await fetchDashboard();
+          refreshStorageViewer();
+        }
+      } catch (err) {
+        showToast('Error updating task', 'error');
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // WEIGHTED GPA CALCULATOR MODULE
+    // -------------------------------------------------------------------------
+    function renderGpaScreen(gpaData) {
+      if (!gpaData) return;
+      const isOfficial = gpaData.results_released;
+      
+      // Update toggle buttons styling
+      const btnOff = document.getElementById('btn-gpa-official');
+      const btnProj = document.getElementById('btn-gpa-projected');
+      if (isOfficial) {
+        btnOff.className = 'flex items-center gap-2 px-4 py-2 rounded-full bg-primary text-white text-xs font-bold shadow-md transition-all cursor-pointer';
+        btnProj.className = 'flex items-center gap-2 px-4 py-2 rounded-full text-on-surface-variant hover:text-on-surface text-xs font-bold transition-all cursor-pointer';
+      } else {
+        btnProj.className = 'flex items-center gap-2 px-4 py-2 rounded-full bg-primary text-white text-xs font-bold shadow-md transition-all cursor-pointer';
+        btnOff.className = 'flex items-center gap-2 px-4 py-2 rounded-full text-on-surface-variant hover:text-on-surface text-xs font-bold transition-all cursor-pointer';
+      }
+
+      // Live Card
+      document.getElementById('gpa-live-cgpa').textContent = Number(gpaData.cumulative_gpa).toFixed(2);
+      document.getElementById('gpa-live-standing').textContent = gpaData.academic_standing;
+      document.getElementById('gpa-total-credits-pill').textContent = Number(gpaData.total_credit_hours).toFixed(1);
+      document.getElementById('gpa-total-qp-pill').textContent = Number(gpaData.total_quality_points).toFixed(2);
+
+      // Table Footer
+      document.getElementById('gpa-footer-courses-count').textContent = `Total: ${gpaData.courses_breakdown?.length || 0} Courses`;
+      document.getElementById('gpa-footer-total-credits').textContent = `${gpaData.total_credit_hours} Total Credits`;
+      document.getElementById('gpa-footer-total-qp').textContent = `${Number(gpaData.total_quality_points).toFixed(2)} QP`;
+      document.getElementById('gpa-footer-semester-gpa').textContent = Number(gpaData.semester_gpa).toFixed(2);
+
+      // Render Breakdown Rows
+      const tbody = document.getElementById('gpa-table-body');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      (gpaData.courses_breakdown || []).forEach(row => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-secondary-fixed/15 transition-colors group';
+        tr.innerHTML = `
+          <td class="py-3.5 px-6 font-bold text-primary tnum">
+            <span class="px-2 py-0.5 rounded bg-surface-container text-on-surface text-xs">${row.course_code}</span>
+          </td>
+          <td class="py-3.5 px-4 text-on-surface font-medium">${row.course_name}</td>
+          <td class="py-3.5 px-4 tnum text-on-surface-variant">${row.credit_hours} Cr</td>
+          <td class="py-3.5 px-4">
+            <div class="relative inline-block w-36">
+              <select class="w-full appearance-none bg-white text-primary text-xs font-bold rounded-full px-3 py-1.5 shadow-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-secondary/40 cursor-pointer"
+                      onchange="handleGradeSelectChange('${row.course_code}', this.value)">
+                ${['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'D', 'F'].map(g => 
+                  `<option value="${g}" ${row.selected_grade === g ? 'selected' : ''}>${g} (${GRADE_MAP[g].toFixed(2)})</option>`
+                ).join('')}
+              </select>
+              <span class="material-symbols-outlined pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[16px]">expand_more</span>
+            </div>
+          </td>
+          <td class="py-3.5 px-4 tnum font-semibold text-on-surface">${Number(row.grade_points).toFixed(2)}</td>
+          <td class="py-3.5 px-4 tnum font-bold text-secondary">${Number(row.earned_quality_points).toFixed(2)} QP</td>
+          <td class="py-3.5 px-6 text-right">
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full ${isOfficial ? 'bg-secondary/15 text-secondary' : 'bg-warm-orange/15 text-warm-orange'} text-xs font-semibold">
+              <span class="w-1.5 h-1.5 rounded-full ${isOfficial ? 'bg-secondary' : 'bg-warm-orange'}"></span>
+              <span>${row.status}</span>
+            </span>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function setGpaWorkflowMode(isOfficial) {
+      try {
+        const res = await fetch('/api/gpa/toggle-results-mode', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ results_released: isOfficial })
+        });
+        const data = await res.json();
+        if (data.success) {
+          state.gpa = data.gpa;
+          state.gpaWorkflowReleased = isOfficial;
+          renderGpaScreen(data.gpa);
+          await fetchDashboard();
+          showToast(data.message, 'info');
+        }
+      } catch (err) {
+        showToast('Error toggling GPA mode', 'error');
+      }
+    }
+
+    async function handleGradeSelectChange(code, newGrade) {
+      try {
+        const res = await fetch(`/api/gpa/course-grade?course_code=${code}&grade=${encodeURIComponent(newGrade)}`, {
+          method: 'POST'
+        });
+        const data = await res.json();
+        if (data.success) {
+          state.gpa = data.gpa;
+          renderGpaScreen(data.gpa);
+          await fetchDashboard();
+          refreshStorageViewer();
+        }
+      } catch (err) {
+        showToast('Error updating grade', 'error');
+      }
+    }
+
+    async function saveCurrentGpaToStorage() {
+      showToast('GPA calculations saved and synced with data.json', 'success');
+      document.getElementById('gpa-last-updated-text').textContent = 'just now';
+    }
+
+    // -------------------------------------------------------------------------
+    // STORAGE & DEMO CONTROLS
+    // -------------------------------------------------------------------------
+    async function refreshStorageViewer() {
+      const viewer = document.getElementById('storage-raw-viewer');
+      if (!viewer) return;
+      try {
+        const res = await fetch('/api/storage/export');
+        const data = await res.json();
+        viewer.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        viewer.textContent = '// Failed to inspect data.json';
+      }
+    }
+
+    function downloadJsonExport() {
+      window.location.href = '/api/storage/export';
+      showToast('Downloading smart_academic_data.json', 'info');
+    }
+
+    async function restoreSampleDataBtn() {
+      if (!confirm('Reload complete Polytechnic CS demo dataset?')) return;
+      await fetch('/api/storage/sample-data', { method: 'POST' });
+      await loadInitialData();
+      showToast('Sample dataset restored', 'success');
+    }
+
+    async function confirmResetStorage() {
+      if (!confirm('Are you sure you want to clear all courses and tasks?')) return;
+      await fetch('/api/storage/reset', { method: 'POST' });
+      await loadInitialData();
+      showToast('Storage reset to blank schema', 'info');
+    }
+
+    // -------------------------------------------------------------------------
+    // GLOBAL QUICK TASK MODAL
+    // -------------------------------------------------------------------------
+    function openQuickTaskModal() {
+      updateCourseDropdowns();
+      document.getElementById('modal-quick-task').classList.remove('hidden');
+    }
+
+    function closeQuickTaskModal() {
+      document.getElementById('modal-quick-task').classList.add('hidden');
+    }
+
+    async function handleModalTaskSubmit(e) {
+      e.preventDefault();
+      const title = document.getElementById('modal-task-title').value.trim();
+      const course = document.getElementById('modal-task-course').value;
+      const due = document.getElementById('modal-task-due').value;
+      const priority = document.getElementById('modal-task-priority').value;
+      const taskType = document.getElementById('modal-task-type').value.trim() || 'Assignment';
+      const desc = document.getElementById('modal-task-desc').value.trim();
+
+      try {
+        const res = await fetch('/api/tasks', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            title: title,
+            course_code: course,
+            due_date: due,
+            priority: priority,
+            type: taskType,
+            description: desc,
+            weight: 'Standard Assessment'
+          })
+        });
+        const data = await res.json();
+        if (data.success) {
+          showToast('Quick Task created and auto-sorted', 'success');
+          closeQuickTaskModal();
+          document.getElementById('form-modal-task').reset();
+          await fetchTasks();
+          await fetchDashboard();
+          refreshStorageViewer();
+        }
+      } catch (err) {
+        showToast('Error adding task', 'error');
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // PROFILE MODAL
+    // -------------------------------------------------------------------------
+    function openProfileEditModal() {
+      const p = state.profile || {};
+      document.getElementById('edit-profile-name').value = p.full_name || 'Nour El-Din';
+      document.getElementById('edit-profile-id').value = p.student_id || '849-POLY';
+      document.getElementById('edit-profile-major').value = p.major || 'Polytechnic Computer Science';
+      document.getElementById('edit-profile-email').value = p.email || 'nour.eldin@polytechnic.edu';
+      document.getElementById('modal-edit-profile').classList.remove('hidden');
+    }
+
+    function closeProfileModal() {
+      document.getElementById('modal-edit-profile').classList.add('hidden');
+    }
+
+    function openSettingsModal() {
+      navigateTo('analytics');
+    }
+
+    async function handleProfileUpdate(e) {
+      e.preventDefault();
+      const name = document.getElementById('edit-profile-name').value.trim();
+      const id = document.getElementById('edit-profile-id').value.trim();
+      const major = document.getElementById('edit-profile-major').value.trim();
+      const email = document.getElementById('edit-profile-email').value.trim();
+
+      try {
+        const res = await fetch('/api/auth/profile', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            full_name: name,
+            student_id: id,
+            major: major,
+            email: email
+          })
+        });
+        const data = await res.json();
+        if (data.success) {
+          state.profile = data.profile;
+          updateProfileUI();
+          closeProfileModal();
+          showToast('Profile updated successfully', 'success');
+          refreshStorageViewer();
+        }
+      } catch (err) {
+        showToast('Failed to update profile', 'error');
+      }
+    }
+
+    function toggleNotificationsDropdown() {
+      showToast('Notifications: 2 tasks due in under 48 hours!', 'warning');
+    }
+
+    function handleGlobalSearch(query) {
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        renderCoursesGrid(state.courses);
+        renderTasksStream(state.tasks);
+        return;
+      }
+
+      if (state.activeView === 'courses') {
+        filterCoursesGrid(q);
+      } else if (state.activeView === 'tasks') {
+        const filtered = state.tasks.filter(t => 
+          t.title.toLowerCase().includes(q) ||
+          t.course_code.toLowerCase().includes(q) ||
+          (t.description && t.description.toLowerCase().includes(q))
+        );
+        renderTasksStream(filtered);
+      } else {
+        // Switch to matching view if explicit
+        filterCoursesGrid(q);
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // TOAST NOTIFICATION HELPER
+    // -------------------------------------------------------------------------
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const toast = document.createElement('div');
+      let bg = 'bg-primary text-white';
+      let icon = 'info';
+
+      if (type === 'success') {
+        bg = 'bg-[#001531] text-white border-l-4 border-emerald-400';
+        icon = 'check_circle';
+      } else if (type === 'warning') {
+        bg = 'bg-[#102A4C] text-white border-l-4 border-warm-orange';
+        icon = 'warning';
+      } else if (type === 'error') {
+        bg = 'bg-[#102A4C] text-white border-l-4 border-error';
+        icon = 'error';
+      }
+
+      toast.className = `${bg} pointer-events-auto px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-2 text-xs font-semibold fade-in border border-white/20`;
+      toast.innerHTML = `
+        <span class="material-symbols-outlined text-[18px]">${icon}</span>
+        <span>${message}</span>
+      `;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(10px)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+  </script>
+</body>
+</html>

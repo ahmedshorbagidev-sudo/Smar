@@ -1,0 +1,168 @@
+{
+  "student_profile": {
+    "full_name": "Ahmed El Shorbagi",
+    "student_id": "260107003",
+    "major": "Computer Science",
+    "email": "mohamed@lots.edu",
+    "semester": "Active Academic Term",
+    "standing": "Good Standing",
+    "avatar_url": "/static/assets/logo-emblem.png"
+  },
+  "courses": [
+    {
+      "course_code": "CS101",
+      "course_name": "Computer  Scicnce",
+      "credit_hours": 3,
+      "grade": "A+",
+      "target_grade": "A+",
+      "syllabus_progress": 75,
+      "instructor": "Faculty Academic Lead",
+      "room": "Campus Hall",
+      "active_tasks_count": 0
+    },
+    {
+      "course_code": "CS201",
+      "course_name": "Data Structures",
+      "credit_hours": 3,
+      "grade": "A",
+      "target_grade": "A",
+      "syllabus_progress": 75,
+      "instructor": "Faculty Academic Lead",
+      "room": "Campus Hall",
+      "active_tasks_count": 0
+    },
+    {
+      "course_code": "CS204",
+      "course_name": "Database",
+      "credit_hours": 4,
+      "grade": "A+",
+      "target_grade": "A+",
+      "syllabus_progress": 75,
+      "instructor": "Faculty Academic Lead",
+      "room": "Campus Hall",
+      "active_tasks_count": 0
+    },
+    {
+      "course_code": "JHGF",
+      "course_name": "tyilor dies",
+      "credit_hours": 4,
+      "grade": "A",
+      "target_grade": "A",
+      "syllabus_progress": 75,
+      "instructor": "Faculty Academic Lead",
+      "room": "Campus Hall",
+      "active_tasks_count": 0
+    },
+    {
+      "course_code": "DFGHJK",
+      "course_name": "ghjkl;",
+      "credit_hours": 4,
+      "grade": "A+",
+      "target_grade": "A+",
+      "syllabus_progress": 75,
+      "instructor": "Faculty Academic Lead",
+      "room": "Campus Hall",
+      "active_tasks_count": 0
+    },
+    {
+      "course_code": "R123",
+      "course_name": "rodiloge",
+      "credit_hours": 4,
+      "grade": "A+",
+      "target_grade": "A+",
+      "syllabus_progress": 75,
+      "instructor": "Faculty Academic Lead",
+      "room": "Campus Hall",
+      "active_tasks_count": 0
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task-ad1917a1",
+      "title": "bnm,",
+      "course_code": "CS101",
+      "due_date": "2026-11-28T23:59",
+      "priority": "med",
+      "completed": false,
+      "description": "lkjgfd",
+      "type": "Assignment",
+      "weight": "Standard Assessment"
+    },
+    {
+      "id": "task-2057c149",
+      "title": "rtyuiuyfjkkjh",
+      "course_code": "JHGF",
+      "due_date": "2026-11-21T23:59",
+      "priority": "high",
+      "completed": true,
+      "description": "",
+      "type": "Assignment",
+      "weight": "Worth 10% of Final Grade"
+    },
+    {
+      "id": "task-48d37164",
+      "title": "Binary Search Tree Implementation",
+      "course_code": "CS201",
+      "due_date": "2026-11-21T23:59",
+      "priority": "high",
+      "completed": true,
+      "description": "",
+      "type": "Assignment",
+      "weight": "Worth 10% of Final Grade"
+    },
+    {
+      "id": "task-c80322fc",
+      "title": "اتنم",
+      "course_code": "CS201",
+      "due_date": "2026-11-25T23:59",
+      "priority": "med",
+      "completed": true,
+      "description": "",
+      "type": "Assignment",
+      "weight": "Standard Assessment"
+    },
+    {
+      "id": "task-df49ff8e",
+      "title": "ER Diagram & Normalization",
+      "course_code": "CS204",
+      "due_date": "2026-11-28T23:59",
+      "priority": "med",
+      "completed": true,
+      "description": "",
+      "type": "Assignment",
+      "weight": "Worth 10% of Final Grade"
+    },
+    {
+      "id": "task-d449b5b4",
+      "title": "rtyjkfghj",
+      "course_code": "DFGHJK",
+      "due_date": "2026-12-16T23:59",
+      "priority": "high",
+      "completed": true,
+      "description": "",
+      "type": "Assignment",
+      "weight": "Worth 10% of Final Grade"
+    },
+    {
+      "id": "task-9b15c057",
+      "title": "Asimiment rod",
+      "course_code": "R123",
+      "due_date": "2026-12-25T23:59",
+      "priority": "low",
+      "completed": true,
+      "description": "",
+      "type": "Assignment",
+      "weight": "Worth 10% of Final Grade"
+    }
+  ],
+  "gpa_settings": {
+    "results_released": true,
+    "cumulative_gps": 0,
+    "cumulative_gpa": 4.0,
+    "semester_gpa": 4.0,
+    "total_credit_hours": 22,
+    "total_quality_points": 88.0,
+    "academic_standing": "Summa Cum Laude • Dean's Highest Honors",
+    "last_calculated": "2026-12-17T00:41:36.113805"
+  }
+}
